@@ -171,7 +171,7 @@ const englishText = {
   'Untuk bisnes yang mahu berkembang': 'For growing businesses',
   'Live WhatsApp, AI dan automation untuk team sales.': 'Live WhatsApp, AI and automation for sales teams.',
   '/ bulan': '/ month',
-  'Lebih kurang RM4 sehari': 'About RM4 per day',
+  'Kurang daripada RM7 sehari': 'Less than RM7 per day',
   'Aktifkan Terasetia Pro': 'Activate Terasetia Pro',
   'Unlimited contact conversations': 'Unlimited contact conversations',
   'Full analytics, CRM dan pipeline': 'Full analytics, CRM and pipeline',
