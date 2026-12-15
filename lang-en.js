@@ -77,7 +77,6 @@ const englishText = {
   'Daripada AI yang membina flow hingga pipeline jualan—dalam satu dashboard.': 'From AI that builds your flows to your sales pipeline—in one dashboard.',
   'Di dalam flow': 'Inside the flow',
   'WhatsApp ke OMS': 'WhatsApp to OMS',
-  'Sales Pipeline Fleksibel': 'Flexible Sales Pipeline',
   'Terangkan sahaja. AI bina flow yang boleh anda edit.': 'Just describe it. AI builds a flow you can edit.',
   'Pilih FAQ, lead, booking atau order. TeraAI hasilkan draft—anda semak sebelum live.': 'Choose FAQ, lead, booking or order. TeraAI creates a draft for you to review before going live.',
   'Customer mesej. Sistem terus bertindak.': 'Customer messages. The system takes action.',

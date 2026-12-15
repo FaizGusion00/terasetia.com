@@ -311,7 +311,8 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .panel.on{opacity:1;transform:none}
 .panel>*{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .7s var(--ease)}
 .panel.on>*{opacity:1;transform:none}
-.panel.on>:nth-child(2){transition-delay:.12s}.panel.on>:nth-child(3){transition-delay:.24s}.panel.on>:nth-child(4){transition-delay:.36s}
+.panel.on>:nth-child(2){transition-delay:.12s}.panel.on>:nth-child(3){transition-delay:.24s}.panel.on>:nth-child(4){transition-delay:.36s}.panel.on>:nth-child(5){transition-delay:.48s}
+.ph{display:none}
 .ui-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#fff;font-size:.95rem}
 .ui-badge{font-style:normal;padding:3px 10px;border-radius:999px;background:var(--em);color:#03140e;font-size:.7rem}
 .row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
@@ -360,6 +361,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 @media(min-width:900px){
   .stage{height:min(540px,68svh)}
   .panel{padding:44px;gap:20px}
+  .ph{display:flex}
   .row{padding:18px 20px}.row b{font-size:1.05rem}
   .bub{font-size:1.06rem;padding:14px 18px}.tag{font-size:.86rem;padding:6px 14px}.handover{font-size:1rem;padding:16px 20px}
   .ord-big{padding:26px}.ord-big b{font-size:1.25rem}.ord-big small{font-size:.95rem}.seq-i{font-size:1.05rem}
@@ -382,7 +384,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .tour{position:relative;margin-top:clamp(32px,4.4vw,56px)}
 .anchor{position:absolute;top:-110px}
 .tour-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tour-tabs button{position:relative;overflow:hidden;min-height:48px;padding:8px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:.84rem;font-weight:700;line-height:1.2;color:#24493c;transition:background-color .25s,color .25s,border-color .25s}
+.tour-tabs button{position:relative;overflow:hidden;min-height:48px;padding:8px 14px;border-radius:999px;white-space:nowrap;background:#fff;border:1px solid var(--line);font-size:.84rem;font-weight:700;line-height:1.2;color:#24493c;transition:background-color .25s,color .25s,border-color .25s}
 .tour-tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .tour-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--em2),var(--lime));transform:scaleX(0);transform-origin:0 50%}
 .tour.run .tour-tabs button.on::after{animation:tfill 7s linear forwards}
@@ -395,8 +397,8 @@ html.js .tour-panel:not(.on){opacity:0;visibility:hidden;transform:translateY(10
 .tour-copy{padding:24px 24px 22px}
 .tour-copy h3{font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.18;letter-spacing:-.022em;font-weight:700;text-wrap:balance}
 .tour-copy p{margin-top:10px;color:var(--muted);font-size:.98rem;max-width:56ch}
-.tour-img{border-top:1px solid var(--line);background:#e9f6ef;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
-.tour-img::-webkit-scrollbar{display:none}
+.tour-img{border-top:1px solid var(--line);background:#e9f6ef;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--em) transparent}
+@media(max-width:719px){.tour-img{margin-top:0;flex:1;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}}
 .tour-img picture{display:block}
 .tour-img img{display:block;width:250%;max-width:none;height:auto}
 @media(min-width:720px){
