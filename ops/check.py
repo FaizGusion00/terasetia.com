@@ -15,6 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 html = open('index.html', encoding='utf-8').read()
 js = open('script.js', encoding='utf-8').read()
+lang_en = open('lang-en.js', encoding='utf-8').read()
 errors = []
 def fail(msg): errors.append(msg)
 
@@ -22,9 +23,13 @@ def fail(msg): errors.append(msg)
 def stamp(name):
     return hashlib.sha1(open(name, 'rb').read()).hexdigest()[:8]
 if '--fix' in sys.argv:
+    js = re.sub(r'lang-en\.js\?v=\w+', f'lang-en.js?v={stamp("lang-en.js")}', js)
+    open('script.js', 'w', encoding='utf-8').write(js)
     for name in ('styles.css', 'script.js'):
         html = re.sub(rf'{re.escape(name)}\?v=\w+', f'{name}?v={stamp(name)}', html)
     open('index.html', 'w', encoding='utf-8').write(html)
+if not re.search(rf'lang-en\.js\?v={stamp("lang-en.js")}', js):
+    fail('lang-en.js cache stamp is stale: run python3 ops/check.py --fix')
 for name in ('styles.css', 'script.js'):
     m = re.search(rf'{re.escape(name)}\?v=(\w+)', html)
     if not m or m.group(1) != stamp(name):
@@ -66,10 +71,10 @@ for img in p.imgs:
     if not (img.get('width') and img.get('height')): fail(f'img without width/height: {img.get("src")}')
 
 # ---- EN translation coverage ----
-en_block = re.search(r'const englishText = \{(.*?)\n\};', js, re.S).group(1)
+en_block = re.search(r'const englishText = \{(.*?)\n\};', lang_en, re.S).group(1)
 en_keys = set(re.findall(r"^\s+'((?:[^'\\]|\\.)*)':", en_block, re.M))
 en_keys = {k.replace("\\'", "'") for k in en_keys}
-same_block = re.search(r'const sameInBothLanguages = new Set\(\[(.*?)\]\);', js, re.S).group(1)
+same_block = re.search(r'const sameInBothLanguages = new Set\(\[(.*?)\]\);', lang_en, re.S).group(1)
 same = {s.replace("\\'", "'") for s in re.findall(r"'((?:[^'\\]|\\.)*)'", same_block)}
 for t in dict.fromkeys(p.text):
     if t not in en_keys and t not in same and re.search(r'[A-Za-z]{3}', t):

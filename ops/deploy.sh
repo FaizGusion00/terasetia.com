@@ -9,8 +9,8 @@ python3 ops/check.py
 FLAGS="-az --delete --itemize-changes"
 [ "${1:-}" = "--go" ] || FLAGS="$FLAGS --dry-run"
 rsync $FLAGS \
-  --include='/index.html' --include='/404.html' --include='/styles.css' --include='/script.js' \
-  --include='/robots.txt' --include='/sitemap.xml' --include='/favicon.ico' --include='/img/***' \
+  --include='/index.html' --include='/404.html' --include='/styles.css' --include='/script.js' --include='/lang-en.js' \
+  --include='/robots.txt' --include='/sitemap.xml' --include='/favicon.ico' --include='/img/***' --include='/fonts/***' \
   --exclude='*' ./ "$DEPLOY_HOST:/var/www/terasetia.com/"
 if [ "${1:-}" = "--go" ]; then
   echo "--- smoke test ---"
