@@ -37,7 +37,10 @@ document.querySelectorAll('a[href^="https://dash.terasetia.com/"]').forEach((lin
 // ---- Language-aware labels ----
 let currentLang = 'ms';
 const menuLabels = { ms: { open: 'Buka menu', close: 'Tutup menu' }, en: { open: 'Open menu', close: 'Close menu' } };
-const whatsappText = { ms: 'Hai Terasetia, saya nak tahu lebih lanjut.', en: 'Hi Terasetia, I would like to know more.' };
+const whatsappText = {
+  ms: { default: 'Hai Terasetia, saya nak tahu lebih lanjut.', pricing: 'Hai Terasetia, saya nak tanya tentang pelan Pro RM199.', faq: 'Hai Terasetia, saya ada soalan sebelum sambung nombor WhatsApp.' },
+  en: { default: 'Hi Terasetia, I would like to know more.', pricing: 'Hi Terasetia, I have a question about the RM199 Pro plan.', faq: 'Hi Terasetia, I have a question before connecting my WhatsApp number.' }
+};
 
 const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-button');
@@ -171,6 +174,22 @@ document.querySelectorAll('[data-cta]').forEach((cta) => {
   });
 });
 
+// Mobile: show first 4 feature cards, reveal the rest on demand (or when an anchor targets a hidden one).
+const bento = document.querySelector('.bento');
+const bentoMore = document.querySelector('.bento-more');
+const openBento = () => {
+  if (!bento || bento.classList.contains('open')) return;
+  bento.classList.add('open');
+  if (bentoMore) { bentoMore.setAttribute('aria-expanded', 'true'); bentoMore.parentElement.hidden = true; }
+};
+if (bento && bentoMore) {
+  bentoMore.addEventListener('click', openBento);
+  const openForHash = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && bento.contains(t)) openBento(); };
+  window.addEventListener('hashchange', openForHash);
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t && bento.contains(t)) openBento(); } });
+  openForHash();
+}
+
 const englishText = {
   'Terus ke kandungan': 'Skip to content',
   'Baru:': 'New:',
@@ -191,12 +210,7 @@ const englishText = {
   'Tiada kad': 'No card',
   'Tiada trial expiry': 'No expiring trial',
   'Upgrade bila bersedia': 'Upgrade when ready',
-  'Messaging yang lebih selamat': 'Safer, official messaging',
   'Automasi tanpa hilang sentuhan': 'Automate without losing the human touch',
-  'Semua dalam satu': 'Everything in one place',
-  'Chat, CRM, order dan follow-up': 'Chat, CRM, orders and follow-up',
-  'Dibina untuk Malaysia': 'Built for Malaysia',
-  'Bahasa, workflow dan support lokal': 'Local language, workflows and support',
   'Masalah sebenar owner': 'The real problem for business owners',
   'Berapa banyak peluang terlepas kerana lambat reply dan lupa tindakan seterusnya?': 'How many opportunities are lost to slow replies and forgotten next steps?',
   'Apabila chat, lead, booking, order dan follow-up berada di tempat berbeza, owner tetap perlu memantau semuanya sendiri.': 'When chats, leads, bookings, orders and follow-ups live in different places, the owner still has to monitor everything manually.',
@@ -268,7 +282,36 @@ const englishText = {
   'Kurang daripada RM7 sehari': 'Less than RM7 per day',
   'Aktifkan Terasetia Pro': 'Activate Terasetia Pro',
   'Webhooks, API dan TeraOrder': 'Webhooks, API and TeraOrder',
-  'Caj Meta/WhatsApp, broadcast wallet, AI token atau add-on tertentu mungkin berasingan mengikut penggunaan. Semak butiran semasa sebelum mengaktifkan pelan.': 'Meta/WhatsApp usage, broadcast wallet, AI tokens or selected add-ons may be charged separately. Check the latest details before activating a plan.',
+  'Dibina atas WhatsApp Business API': 'Built on the WhatsApp Business API',
+  'WhatsApp API rasmi': 'Official WhatsApp API',
+  'Template & had mesej ikut peraturan Meta': 'Templates and limits follow Meta rules',
+  'Sokongan WhatsApp': 'WhatsApp support',
+  'Tanya terus melalui WhatsApp': 'Ask us directly on WhatsApp',
+  'Perniagaan Malaysia': 'Malaysian business',
+  'Berdaftar: Tera Digital Solution': 'Registered: Tera Digital Solution',
+  'Harga jelas': 'Clear pricing',
+  'RM0 atau RM199 sebulan': 'RM0 or RM199 a month',
+  'Chat daripada iklan, link atau WhatsApp anda.': 'Chats from your ads, links or WhatsApp.',
+  'Soalan biasa dijawab, lead ditapis.': 'Common questions answered, leads qualified.',
+  'Bila perlu, team sambung chat yang sama.': 'When needed, your team continues the same chat.',
+  'Direkod dalam CRM; follow-up berjalan.': 'Logged in the CRM; follow-up keeps running.',
+  'Guna nombor WhatsApp Business anda.': 'Use your WhatsApp Business number.',
+  'Terangkan bisnes, harga dan soalan lazim.': 'Describe your business, prices and common questions.',
+  'AI draf flow; anda boleh edit.': 'AI drafts the flow; you can edit it.',
+  'Cuba dalam sandbox, kemudian live.': 'Try it in the sandbox, then go live.',
+  'Lihat semua fungsi': 'See all features',
+  'Juga termasuk': 'Also included',
+  'Kos yang telus': 'Transparent costs',
+  'Langganan': 'Subscription',
+  'Free Forever RM0, atau Pro RM199 sebulan untuk WhatsApp live, AI dan automation.': 'Free Forever is RM0, or Pro is RM199 a month for live WhatsApp, AI and automation.',
+  'Mesej WhatsApp': 'WhatsApp messages',
+  'Kos mesej mengikut kategori dan kadar semasa Meta, melalui broadcast wallet. Kadar boleh berubah; semak sebelum mengaktifkan.': 'Message costs follow Meta’s categories and current rates, paid through the broadcast wallet. Rates can change; check before you go live.',
+  'AI & add-on': 'AI & add-ons',
+  'Token AI dan add-on seperti akaun WhatsApp tambahan (RM97) dikenakan berasingan.': 'AI tokens and add-ons such as an extra WhatsApp account (RM97) are charged separately.',
+  'Dikendalikan oleh': 'Operated by',
+  'No. pendaftaran 202603143392': 'Reg. no. 202603143392',
+  'Nombor saya boleh disekat ke?': 'Can my number get banned?',
+  'Tiada sistem yang boleh menjamin nombor anda tidak akan dihadkan atau disekat. Meta boleh mengehadkan nombor yang banyak diblok atau dilaporkan. Hantar hanya kepada customer yang bersetuju (opt-in), guna template yang diluluskan dan jaga kualiti mesej. Terasetia menggunakan laluan WhatsApp Business API rasmi, bukan sambungan tidak rasmi, dan tidak sesuai untuk blast kepada senarai tanpa opt-in.': 'No system can guarantee your number will never be limited or banned. Meta can restrict numbers that are blocked or reported often. Message only customers who opted in, use approved templates and keep message quality high. Terasetia uses the official WhatsApp Business API route, not unofficial connections, and is not suited to blasting lists without opt-in.',
   'Soalan biasa': 'Frequently asked questions',
   'Sebelum anda sambungkan WhatsApp.': 'Before connecting WhatsApp.',
   'Masih ada soalan? Mulakan Free Forever dan terokai dashboard dahulu.': 'Still have questions? Start with Free Forever and explore the dashboard.',
@@ -338,7 +381,7 @@ const englishText = {
 const sameInBothLanguages = new Set([
   'dash.terasetia.com', 'Dipercayai oleh',
   'Terasetia', 'Free Forever', 'Pro Subscription', 'FAQ', 'Pipeline', 'BM', 'EN', 'MY', 'RM0', 'RM199', '●', '→', '↑', '©', '·',
-  'Official WhatsApp API', 'AI + Human', 'FAQ', 'Lead', 'Booking', 'Order', 'Product', 'Account', 'Legal', 'Privacy', 'Terms',
+  'Free Forever (sandbox)', 'Tera Digital Solution', 'AI + Human', 'FAQ', 'Lead', 'Booking', 'Order', 'Product', 'Account', 'Legal', 'Privacy', 'Terms',
   'AI Flow Generator', 'AI Automation', 'Sequences', 'TeraChat', 'Pricing', 'Automation Flows', 'Automated Sequences', 'Sub-chatbots',
   'Unified Inbox', 'WhatsApp CRM', 'Sales Pipeline', 'Analytics', 'API & Webhooks', 'Team Access', 'AI Extract Fields', 'COD', 'CHIP', 'OMS',
   'TeraOrder', 'TeraAI', 'Targeted', 'Scheduled', 'New lead', 'Checkout', 'Timed steps', 'Flows', 'Keywords', 'Intent routing',
@@ -432,7 +475,7 @@ const applyLanguage = (language, updateUrl = true) => {
   setMeta('meta[property="og:locale"]', lang === 'en' ? 'en_US' : 'ms_MY');
   setMenuLabel();
   document.querySelectorAll('[data-wa]').forEach((link) => {
-    link.href = `${link.href.split('?')[0]}?text=${encodeURIComponent(whatsappText[lang])}`;
+    link.href = `${link.href.split('?')[0]}?text=${encodeURIComponent(whatsappText[lang][link.dataset.wa] || whatsappText[lang].default)}`;
   });
 
   textTargets.forEach(({ node, original, key }) => {
