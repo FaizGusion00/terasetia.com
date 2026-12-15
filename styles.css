@@ -93,6 +93,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   .nav>a{font-size:.92rem;font-weight:600;letter-spacing:0;padding:8px 14px;border-radius:999px;color:#cfe3da;opacity:1;translate:none;transition:background-color .2s,color .2s}
   .nav>a:hover{background:rgba(255,255,255,.09);color:#fff}
   .nav-end{margin:0 0 0 14px;gap:10px;flex-wrap:nowrap}
+  .nav-login{font-size:.92rem;font-weight:600;padding:8px 6px;border-radius:10px;transition:color .2s}.nav-login:hover{color:#fff}
 }
 
 /* ---------- ambient backgrounds ---------- */
