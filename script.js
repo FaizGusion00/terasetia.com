@@ -312,7 +312,7 @@ const demo = (() => {
     timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = [];
     msgs.forEach((m) => m.classList.remove('vis', 'show'));
     typing.forEach((t) => t.classList.remove('on'));
-    toast.classList.remove('show'); pc.classList.remove('show', 'won'); pc.style.setProperty('--c', 0);
+    toast.classList.remove('show'); pc.classList.remove('show', 'won', 'c2'); pc.style.setProperty('--c', 0);
     won.classList.remove('hit'); setCounts(0, 0, 0); el.classList.remove('rs');
     fillTexts();
   };
@@ -322,29 +322,33 @@ const demo = (() => {
     msgs[3].classList.add('vis', 'show'); toast.classList.add('show');
     pc.style.setProperty('--c', 2); pc.classList.add('show', 'won'); won.classList.add('hit'); setCounts(0, 0, 1);
   };
+  // The finished scene is in the HTML, so the hero is never empty (no JS, reduced motion, background tab).
+  // Playback only replaces it once the demo is on screen and frames are really being drawn.
   const play = () => {
     clear();
-    at(500, () => type(0, 'm0', 1300));
-    at(2100, () => { pc.classList.add('show'); setCounts(1, 0, 0); });
-    at(2400, () => typing[0].classList.add('on'));
-    at(3500, () => { typing[0].classList.remove('on'); type(1, 'm1', 1700); });
-    at(6100, () => type(2, 'm2', 700));
-    at(6500, () => { pc.style.setProperty('--c', 1); setCounts(0, 1, 0); });
-    at(7100, () => typing[1].classList.add('on'));
-    at(8000, () => { typing[1].classList.remove('on'); pop(msgs[3]); });
-    at(8500, () => toast.classList.add('show'));
-    at(9600, () => { pc.style.setProperty('--c', 2); pc.classList.add('won'); setCounts(0, 0, 1); won.classList.add('hit'); });
-    at(14000, () => el.classList.add('rs'));
-    at(14700, play);
+    type(0, 'm0', 1200); // first bubble starts in the same frame as the reset
+    at(1600, () => { pc.classList.add('show'); setCounts(1, 0, 0); });
+    at(1900, () => typing[0].classList.add('on'));
+    at(3000, () => { typing[0].classList.remove('on'); type(1, 'm1', 1700); });
+    at(5600, () => type(2, 'm2', 700));
+    at(6000, () => { pc.style.setProperty('--c', 1); setCounts(0, 1, 0); });
+    at(6600, () => typing[1].classList.add('on'));
+    at(7500, () => { typing[1].classList.remove('on'); pop(msgs[3]); });
+    at(8000, () => toast.classList.add('show'));
+    at(9100, () => { pc.style.setProperty('--c', 2); pc.classList.add('won'); setCounts(0, 0, 1); won.classList.add('hit'); });
+    at(13500, () => el.classList.add('rs'));
+    at(14200, play);
   };
-  const start = () => { if (running) return; running = true; reduceMotion ? finalState() : play(); };
-  const stop = () => { running = false; clear(); };
-  if (reduceMotion) { fillTexts(); finalState(); }
+  let wanted = false;
+  const start = () => { if (running || !wanted || document.hidden) return; running = true; play(); };
+  const stop = () => { wanted = false; if (running) { running = false; finalState(); } };
   if ('IntersectionObserver' in window && !reduceMotion) {
-    new IntersectionObserver((entries) => entries.forEach((e) => (e.isIntersecting ? start() : stop())), { threshold: 0.25 }).observe(el);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-  } else { start(); }
-  return { setLang(l) { lang = l; if (reduceMotion) finalState(); else if (running) play(); else fillTexts(); } };
+    new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { wanted = true; requestAnimationFrame(start); } else stop();
+    }), { threshold: 0.25 }).observe(el);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else { wanted = true; requestAnimationFrame(start); } });
+  }
+  return { setLang(l) { lang = l; if (running) play(); else finalState(); } };
 })();
 
 // ---- Language (BM default; English dictionary lazy-loaded from lang-en.js) ----
@@ -353,7 +357,7 @@ let enPromise = null;
 let wantLang = 'ms';
 const loadEnglish = () => enPromise ||= new Promise((resolve) => {
   const el = document.createElement('script');
-  el.src = 'lang-en.js?v=faf365c9';
+  el.src = 'lang-en.js?v=7bea5855';
   el.onload = () => { en = window.TERA_EN; warnMissingEnglish(); resolve(en); };
   el.onerror = () => { enPromise = null; el.remove(); resolve(null); };
   document.head.appendChild(el);

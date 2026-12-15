@@ -16,6 +16,10 @@ const englishText = {
   'Dibina atas WhatsApp Business API': 'Built on the WhatsApp Business API',
   'Setup tanpa coding': 'No-code setup',
   'Contoh paparan': 'Example',
+  'Hai, ada baju kurung size M?': 'Hi, do you have the baju kurung in size M?',
+  'Ada! Baju Kurung Sutera size M, RM129. Nak saya sediakan order sekarang?': 'Yes! Silk Baju Kurung size M, RM129. Shall I prepare your order now?',
+  'Boleh, COD ya.': 'Yes please, COD.',
+  'Order #1042 disahkan': 'Order #1042 confirmed',
   'Order baharu': 'New order',
   'Masuk ke TeraOrder': 'Sent to TeraOrder',
   'Broadcast rasmi': 'Official broadcast',
@@ -50,7 +54,6 @@ const englishText = {
   'Booking, order atau follow‑up': 'Booking, order or follow‑up',
   'Direkod dalam CRM; follow-up berjalan.': 'Logged in the CRM; follow-up keeps running.',
   '3 baharu': '3 new',
-  'Hai, ada baju kurung size M?': 'Hi, do you have the baju kurung in size M?',
   'Iklan': 'Ad',
   'Boleh book slot Sabtu?': 'Can I book a Saturday slot?',
   'Berapa harga pakej?': 'How much is the package?',
@@ -202,7 +205,7 @@ const englishText = {
 };
 
 const sameInBothLanguages = new Set([
-  '01', '02', '03', '1', '1 WhatsApp Business account', '1 chatbot profile', '1 user seat', '100 contact conversations', '2', '202603143392 (NS0323558-M)', '26-1 JALAN BIDARA 9/2 SAUJANA UTAMA 3, 47000 SUNGAI BULOH, SELANGOR ·', '3', '3 chatbot profiles', '4', '5 user seats', 'AI + Human', 'AI Automation', 'AI Chatbot', 'AI Extract Fields', 'AI Flow Generator', 'AI handover', 'API & Webhooks', 'Account', 'Aisyah', 'Analytics', 'Auto-detect AI', 'Automated Sequences', 'Automation Flows', 'BM', 'Booking', 'CHIP', 'COD', 'CRM tags', 'Campaigns', 'Checkout', 'Controlled handover', 'Dipercayai oleh', 'EN', 'Ecommerce', 'FAQ', 'Flows', 'Free Forever', 'Free Forever (sandbox)', 'Hafiz', 'Inbox', 'Intent routing', 'Intervene', 'Kedai Aisyah', 'Keywords', 'Lead', 'Legal', 'Light & dark mode', 'Link', 'MY', 'Mei Ling', 'New lead', 'OMS', 'Official broadcast', 'Online payment', 'Order', 'Pipeline', 'Pricing', 'Privacy', 'Pro Subscription', 'Product', 'Qualified', 'RM0', 'RM199', 'Sales Pipeline', 'Scheduled', 'Sequences', 'Setup', 'Specialist bot', 'Sub-chatbots', 'TERA DIGITAL SOLUTION', 'Targeted', 'Team', 'Team Access', 'Tera Digital Solution', 'Tera Digital Solution · 202603143392', 'Tera Digital Solution.', 'TeraAI', 'TeraChat', 'TeraChat Android', 'TeraOrder', 'Terasetia', 'Terms', 'Timed steps', 'Unified Inbox', 'Unlimited contact conversations', 'WhatsApp', 'WhatsApp +601115657027', 'WhatsApp Business Platform', 'WhatsApp CRM', 'Won', 'dash.terasetia.com', 'lead, booking, order', 'support@teradigitalsolution.com', '©', '·', '↑', '→', '●'
+  '01', '02', '03', '1', '1 WhatsApp Business account', '1 chatbot profile', '1 user seat', '100 contact conversations', '2', '202603143392 (NS0323558-M)', '26-1 JALAN BIDARA 9/2 SAUJANA UTAMA 3, 47000 SUNGAI BULOH, SELANGOR ·', '3', '3 chatbot profiles', '4', '5 user seats', 'AI + Human', 'AI Automation', 'AI Chatbot', 'AI Extract Fields', 'AI Flow Generator', 'AI handover', 'API & Webhooks', 'Account', 'Aisyah', 'Analytics', 'Auto-detect AI', 'Automated Sequences', 'Automation Flows', 'BM', 'Baju Kurung M × 1 · RM129 · COD', 'Booking', 'CHIP', 'COD', 'CRM tags', 'Campaigns', 'Checkout', 'Controlled handover', 'Dipercayai oleh', 'EN', 'Ecommerce', 'FAQ', 'Flows', 'Free Forever', 'Free Forever (sandbox)', 'Hafiz', 'Inbox', 'Intent routing', 'Intervene', 'Kedai Aisyah', 'Keywords', 'Lead', 'Legal', 'Light & dark mode', 'Link', 'MY', 'Mei Ling', 'New lead', 'OMS', 'Official broadcast', 'Online payment', 'Order', 'Pipeline', 'Pricing', 'Privacy', 'Pro Subscription', 'Product', 'Qualified', 'RM0', 'RM199', 'Sales Pipeline', 'Scheduled', 'Sequences', 'Setup', 'Specialist bot', 'Sub-chatbots', 'TERA DIGITAL SOLUTION', 'Targeted', 'Team', 'Team Access', 'Tera Digital Solution', 'Tera Digital Solution · 202603143392', 'Tera Digital Solution.', 'TeraAI', 'TeraChat', 'TeraChat Android', 'TeraOrder', 'Terasetia', 'Terms', 'Timed steps', 'Unified Inbox', 'Unlimited contact conversations', 'WhatsApp', 'WhatsApp +601115657027', 'WhatsApp Business Platform', 'WhatsApp CRM', 'Won', 'dash.terasetia.com', 'lead, booking, order', 'support@teradigitalsolution.com', '©', '·', '↑', '→', '●'
 ]);
 
 const englishAttributes = {
