@@ -242,17 +242,17 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .problem{padding-bottom:clamp(40px,6vw,80px)}
 .problem .display{max-width:21ch;font-size:clamp(2.1rem,6vw,4rem);letter-spacing:-.03em;line-height:1.06}
 .fill .w{transition:opacity .25s linear}
-.problem-grid{display:grid;gap:40px;margin-top:clamp(44px,6vw,80px)}
+.problem-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:clamp(44px,6vw,80px)}
 .pains{border-top:1px solid #cddbd3}
 .pains li{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;padding:26px 0;border-bottom:1px solid #cddbd3}
 .num{grid-row:span 2;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;font-weight:800;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #7fb9a1;min-width:2.2ch}
 .pains strong{font-size:clamp(1.15rem,2vw,1.45rem);letter-spacing:-.02em;line-height:1.25}
 .pains p{color:var(--muted);margin-top:6px}
-.vign{align-self:center;width:100%;max-width:440px;justify-self:center;padding:20px;border-radius:28px;color:#fff;background:radial-gradient(120% 80% at 100% 0%,rgba(16,185,129,.26),transparent 60%),var(--d0);box-shadow:0 40px 80px -36px rgba(6,60,44,.55)}
+.vign{align-self:center;min-width:0;width:100%;max-width:440px;justify-self:center;padding:20px;border-radius:28px;color:#fff;background:radial-gradient(120% 80% at 100% 0%,rgba(16,185,129,.26),transparent 60%),var(--d0);box-shadow:0 40px 80px -36px rgba(6,60,44,.55)}
 .vign-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .vign-head b{font-size:1rem}
 .vign-head span{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dmuted);border:1px solid rgba(255,255,255,.16);padding:3px 8px;border-radius:999px}
-.vign ul{display:grid;gap:8px}
+.vign ul{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .vign li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
 .vign li>div{min-width:0;flex:1}
 .vign li b{display:block;font-size:.92rem;line-height:1.2}
