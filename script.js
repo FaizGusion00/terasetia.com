@@ -43,41 +43,52 @@ const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-button');
 const nav = document.querySelector('.main-nav');
 const mobileCta = document.querySelector('.mobile-cta');
-const visibleVisuals = new Set();
+const progress = document.querySelector('.scroll-progress');
+const root = document.documentElement;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const quietZones = new Set();
+const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
 
-const updateMobileCta = () => {
-  mobileCta?.classList.toggle('visible', window.scrollY > 520 && visibleVisuals.size === 0);
+const updateMobileCta = () => mobileCta?.classList.toggle('visible', window.scrollY > 520 && quietZones.size === 0);
+
+// Scroll work is batched into one rAF and only touches classes / one CSS variable.
+let ticking = false;
+const onScroll = () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const y = window.scrollY;
+    const max = root.scrollHeight - window.innerHeight;
+    header?.classList.toggle('scrolled', y > 24);
+    progress?.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : '0');
+    if (y < 300) navLinks.forEach((link) => link.removeAttribute('aria-current'));
+    updateMobileCta();
+    ticking = false;
+  });
 };
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
-window.addEventListener('scroll', () => {
-  header?.classList.toggle('scrolled', window.scrollY > 10);
-  updateMobileCta();
-}, { passive: true });
+// Stagger: containers with data-stagger delay their .reveal children in sequence.
+document.querySelectorAll('[data-stagger]').forEach((group) => {
+  [...group.children].filter((el) => el.classList.contains('reveal')).forEach((el, i) => {
+    el.style.setProperty('--d', `${(i % 4) * 90}ms`);
+  });
+});
 
 if ('IntersectionObserver' in window) {
-  const visualObserver = new IntersectionObserver((entries) => {
+  const zoneObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) visibleVisuals.add(entry.target);
-      else visibleVisuals.delete(entry.target);
+      if (entry.isIntersecting) quietZones.add(entry.target);
+      else quietZones.delete(entry.target);
     });
     updateMobileCta();
-  }, { threshold: 0.22 });
-
-  document.querySelectorAll('.product-media, .owner-image, .wide-screenshot').forEach((visual) => visualObserver.observe(visual));
-
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
   }, { threshold: 0.12 });
+  document.querySelectorAll('[data-hide-cta]').forEach((zone) => zoneObserver.observe(zone));
 
-  const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
+      if (!entry.isIntersecting || window.scrollY < 300) return;
       navLinks.forEach((link) => {
         if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
@@ -89,10 +100,43 @@ if ('IntersectionObserver' in window) {
     if (target) spy.observe(target);
   });
 
-  document.documentElement.classList.add('reveal-ready');
-  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+
+  root.classList.add('reveal-ready');
+  const pending = new Set();
   document.querySelectorAll('.reveal').forEach((el) => {
     if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
+    else { pending.add(el); revealObserver.observe(el); }
+  });
+  // Safety net: after scrolling settles (fast jumps, anchor links, background tabs) reveal anything already passed.
+  let settle;
+  window.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => pending.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('visible'); revealObserver.unobserve(el); pending.delete(el); }
+    }), 140);
+  }, { passive: true });
+}
+
+// Subtle pointer tilt on the hero product frame (fine pointers only).
+const tilt = document.querySelector('.tilt');
+if (tilt && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const stage = tilt.parentElement;
+  stage.addEventListener('pointermove', (event) => {
+    const box = stage.getBoundingClientRect();
+    tilt.style.setProperty('--ry', `${(((event.clientX - box.left) / box.width) - 0.5) * 5}deg`);
+    tilt.style.setProperty('--rx', `${-(((event.clientY - box.top) / box.height) - 0.5) * 4}deg`);
+  });
+  stage.addEventListener('pointerleave', () => {
+    tilt.style.setProperty('--rx', '0deg');
+    tilt.style.setProperty('--ry', '0deg');
   });
 }
 
@@ -100,32 +144,24 @@ const setMenuLabel = () => {
   menuButton?.setAttribute('aria-label', menuLabels[currentLang][nav?.classList.contains('open') ? 'close' : 'open']);
 };
 
-menuButton?.addEventListener('click', () => {
+const setMenu = (open) => {
   if (!nav) return;
-  const open = nav.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(open));
-  setMenuLabel();
-});
-
-const closeMenu = () => {
-  nav?.classList.remove('open');
-  menuButton?.setAttribute('aria-expanded', 'false');
+  nav.classList.toggle('open', open);
+  root.classList.toggle('menu-open', open);
+  menuButton?.setAttribute('aria-expanded', String(open));
   setMenuLabel();
 };
+const closeMenu = () => setMenu(false);
 
-nav?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    closeMenu();
-  });
-});
-
+menuButton?.addEventListener('click', () => setMenu(!nav?.classList.contains('open')));
+nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeMenu();
+  if (event.key === 'Escape' && nav?.classList.contains('open')) {
+    closeMenu();
+    menuButton?.focus();
+  }
 });
-
-document.addEventListener('click', (event) => {
-  if (nav?.classList.contains('open') && !nav.contains(event.target) && !menuButton?.contains(event.target)) closeMenu();
-});
+window.matchMedia('(min-width: 1000px)').addEventListener('change', (event) => { if (event.matches) closeMenu(); });
 
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
@@ -155,7 +191,6 @@ const englishText = {
   'Satu sistem WhatsApp untuk': 'One WhatsApp system for',
   'dan follow-up.': 'and follow-up.',
   'Bina automation dengan AI, jawab pertanyaan 24/7, susun customer dalam CRM dan gerakkan tindakan seterusnya—untuk bisnes produk, servis, appointment atau sales team.': 'Build AI automations, answer enquiries 24/7, organise customers in a CRM and move every next action forward—for product businesses, services, appointments or sales teams.',
-  'Lihat cara ia berfungsi': 'See how it works',
   'Tanya kami di WhatsApp': 'Chat with us on WhatsApp',
   'Tiada kad diperlukan': 'No card required',
   'Tiada kad': 'No card',
@@ -183,7 +218,6 @@ const englishText = {
   'AI jawab & tapis': 'AI responds & qualifies',
   'Team ambil alih': 'Team takes over',
   'Booking, order atau follow-up': 'Booking, order or follow-up',
-  'Describe sahaja. AI bina flow yang boleh anda edit.': 'Describe it. AI builds a flow you can edit.',
   'Pilih FAQ, lead, booking atau order. TeraAI hasilkan draft—anda semak sebelum live.': 'Choose FAQ, lead, booking or order. TeraAI creates a draft for you to review before going live.',
   'Nampak semua flow. Hidupkan bila bersedia.': 'See every flow. Activate it when ready.',
   'Di dalam flow': 'Inside the flow',
@@ -231,9 +265,6 @@ const englishText = {
   'Untuk cuba platform': 'To try the platform',
   'Cuba CRM, chatbot playground dan asas platform.': 'Explore the CRM, chatbot playground and platform essentials.',
   'selamanya': 'forever',
-  '100 contact conversations': '100 contact conversations',
-  'Basic analytics dan CRM': 'Basic analytics and CRM',
-  'Webhooks dan API access': 'Webhooks and API access',
   'Playground sandbox (tiada nombor WhatsApp live)': 'Playground sandbox (no live WhatsApp number)',
   'Paling popular': 'Most popular',
   'Untuk bisnes yang mahu berkembang': 'For growing businesses',
@@ -241,15 +272,11 @@ const englishText = {
   '/ bulan': '/ month',
   'Kurang daripada RM7 sehari': 'Less than RM7 per day',
   'Aktifkan Terasetia Pro': 'Activate Terasetia Pro',
-  'Unlimited contact conversations': 'Unlimited contact conversations',
-  'Full analytics, CRM dan pipeline': 'Full analytics, CRM and pipeline',
-  'AI chatbot dan automation sequences': 'AI chatbot and automation sequences',
   'Webhooks, API dan TeraOrder': 'Webhooks, API and TeraOrder',
   'Caj Meta/WhatsApp, broadcast wallet, AI token atau add-on tertentu mungkin berasingan mengikut penggunaan. Semak butiran semasa sebelum mengaktifkan pelan.': 'Meta/WhatsApp usage, broadcast wallet, AI tokens or selected add-ons may be charged separately. Check the latest details before activating a plan.',
   'Soalan biasa': 'Frequently asked questions',
   'Sebelum anda sambungkan WhatsApp.': 'Before connecting WhatsApp.',
   'Masih ada soalan? Mulakan Free Forever dan terokai dashboard dahulu.': 'Still have questions? Start with Free Forever and explore the dashboard.',
-  'Buka akaun percuma →': 'Create a free account →',
   'Adakah Terasetia menggunakan WhatsApp rasmi?': 'Does Terasetia use the official WhatsApp platform?',
   'Ya. Terasetia dibina untuk laluan WhatsApp Business API dengan approved templates, quality monitoring dan messaging limits daripada Meta.': 'Yes. Terasetia is built for the WhatsApp Business API with Meta-approved templates, quality monitoring and messaging limits.',
   'Boleh kekalkan nombor WhatsApp Business sedia ada?': 'Can I keep my existing WhatsApp Business number?',
@@ -272,11 +299,42 @@ const englishText = {
   'Jangan biarkan peluang customer berhenti setakat satu chat.': 'Do not let a customer opportunity end with one chat.',
   'Bina sistem WhatsApp yang menjawab, menyusun lead, mengurus booking atau order dan membuat follow-up bersama team anda.': 'Build a WhatsApp system that answers, organises leads, manages bookings or orders and follows up alongside your team.',
   'Mula percuma sekarang': 'Start free now',
-  'Lihat pelan': 'View plans',
   'Sistem WhatsApp untuk lead, booking, order dan follow-up bisnes Malaysia.': 'A WhatsApp system for leads, bookings, orders and follow-up for Malaysian businesses.',
   'Create account': 'Create account',
   'Kembali ke atas ↑': 'Back to top ↑',
-  'Mula percuma →': 'Start free →',
+  'Order baharu': 'New order',
+  'Masuk ke TeraOrder': 'Sent to TeraOrder',
+  'Hai, ada slot esok?': 'Hi, any slots tomorrow?',
+  'Ada! Pukul 10:00 atau 14:00?': 'Yes! 10:00 or 14:00?',
+  'Dipercayai oleh': 'Trusted by',
+  'Fungsi utama': 'Key features',
+  'Semua yang anda perlukan untuk jual melalui WhatsApp.': 'Everything you need to sell through WhatsApp.',
+  'Daripada AI yang membina flow hingga pipeline jualan—dalam satu dashboard.': 'From AI that builds your flows to your sales pipeline—in one dashboard.',
+  'Terangkan sahaja. AI bina flow yang boleh anda edit.': 'Just describe it. AI builds a flow you can edit.',
+  'Flow automation': 'Automation flows',
+  'Sequence automatik': 'Automated sequences',
+  'Lead baru': 'New lead',
+  'Langkah berjadual': 'Timed steps',
+  'Broadcast rasmi': 'Official broadcast',
+  'Tersasar': 'Targeted',
+  'Berjadual': 'Scheduled',
+  'Analitik': 'Analytics',
+  'Routing intent': 'Intent routing',
+  'Bot pakar': 'Specialist bot',
+  'Handover terkawal': 'Controlled handover',
+  '100 perbualan kenalan': '100 contact conversations',
+  'Analitik asas dan CRM': 'Basic analytics and CRM',
+  '1 pengguna': '1 user seat',
+  '1 profil chatbot': '1 chatbot profile',
+  'Webhooks dan akses API': 'Webhooks and API access',
+  'Perbualan kenalan tanpa had': 'Unlimited contact conversations',
+  'Analitik penuh, CRM dan pipeline': 'Full analytics, CRM and pipeline',
+  'Chatbot AI dan sequence automatik': 'AI chatbot and automated sequences',
+  '5 pengguna': '5 user seats',
+  '1 akaun WhatsApp Business': '1 WhatsApp Business account',
+  '3 profil chatbot': '3 chatbot profiles',
+  'Buka akaun percuma': 'Create a free account',
+  'Lihat status, bilangan run dan CTR setiap automation dalam satu senarai.': 'See the status, run count and CTR of every automation in one list.',
   'Terasetia adalah hak milik dan diuruskan sepenuhnya oleh': 'Terasetia is owned and fully operated by',
   'Alamat:': 'Address:',
   'Hak Cipta Terpelihara.': 'All rights reserved.'
@@ -284,6 +342,7 @@ const englishText = {
 
 // Text that is identical in both languages (names, numbers, product terms). Everything else needs an englishText entry.
 const sameInBothLanguages = new Set([
+  'dash.terasetia.com', 'Dipercayai oleh',
   'Terasetia', 'Free Forever', 'Pro Subscription', 'FAQ', 'Pipeline', 'BM', 'EN', 'MY', 'RM0', 'RM199', '●', '→', '↑', '©', '·',
   'Official WhatsApp API', 'AI + Human', 'FAQ', 'Lead', 'Booking', 'Order', 'Product', 'Account', 'Legal', 'Privacy', 'Terms',
   'AI Flow Generator', 'AI Automation', 'Sequences', 'TeraChat', 'Pricing', 'Automation Flows', 'Automated Sequences', 'Sub-chatbots',

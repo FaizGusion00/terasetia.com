@@ -76,7 +76,7 @@ for t in dict.fromkeys(p.text):
         fail(f'no EN translation for text: {t[:70]!r}')
 
 # ---- price / contact / structured data ----
-if '<strong>RM199</strong>' not in html: fail('Pro price RM199 missing from pricing card')
+if not re.search(r'<strong[^>]*>RM199</strong>', html): fail('Pro price RM199 missing from pricing card')
 if 'Kurang daripada RM7 sehari' not in html: fail('per-day line missing')
 blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
 if not blocks: fail('JSON-LD missing')

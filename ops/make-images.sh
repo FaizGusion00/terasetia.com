@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 mkdir -p img
 convert_one() {
   src="$1"; b=$(basename "$src" .png); nw=$(magick identify -format %w "$src")
-  for w in 640 1024 "$nw"; do
+  for w in 640 1024 1280 "$nw"; do
     [ "$w" -gt "$nw" ] && continue
     t=$(mktemp -t img).png
     if [ "$w" = "$nw" ]; then cp "$src" "$t"; else magick "$src" -filter Lanczos -resize ${w}x -strip "$t"; fi

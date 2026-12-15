@@ -25,8 +25,9 @@
   <meta name="twitter:title" content="Terasetia — Sistem Sales WhatsApp Untuk Bisnes Malaysia">
   <meta name="twitter:description" content="Terasetia mengautomasi pertanyaan, lead, booking, follow-up, pembayaran dan order melalui WhatsApp rasmi untuk pelbagai jenis bisnes Malaysia.">
   <meta name="twitter:image" content="https://terasetia.com/img/og-image.jpg">
-  <link rel="preload" as="image" type="image/avif" imagesrcset="img/12-multi-business-hero-v2-640.avif 640w, img/12-multi-business-hero-v2-1024.avif 1024w, img/12-multi-business-hero-v2-1672.avif 1672w" imagesizes="(min-width:900px) 700px, 125vw" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=15fb8b6c">
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" imagesrcset="img/15-ai-flow-generator-polished-640.avif 640w, img/15-ai-flow-generator-polished-1024.avif 1024w, img/15-ai-flow-generator-polished-1672.avif 1672w" imagesizes="(min-width:1000px) 640px, 92vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=3cff664f">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -187,18 +188,37 @@
   </script>
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a15 15 0 0 1-1.6-.6c-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+</svg>
   <a class="skip-link" href="#main">Terus ke kandungan</a>
 
   <div class="announcement">
     <span class="pulse" aria-hidden="true"></span>
-    <strong>Baru:</strong> Bina automation dengan AI
-    <a href="#ai-generator">Lihat AI Generator <span aria-hidden="true">→</span></a>
+    <span><strong>Baru:</strong> Bina automation dengan AI</span>
+    <a href="#ai-generator">Lihat AI Generator <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
   </div>
 
   <header class="site-header" id="top">
-    <div class="container nav-wrap">
+    <div class="nav-wrap">
       <a class="brand" href="#top" aria-label="Terasetia halaman utama">
-        <img class="brand-logo" src="img/logo-72.png" srcset="img/logo-72.png 2x, img/logo-108.png 3x" alt="" width="36" height="36" decoding="async">
+        <img class="brand-logo" src="img/logo-72.png" srcset="img/logo-72.png 2x, img/logo-108.png 3x" alt="" width="34" height="34" decoding="async">
         <span>Terasetia</span>
       </a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu">
@@ -211,28 +231,31 @@
         <a href="#pipeline">Pipeline</a>
         <a href="#harga">Harga</a>
         <a href="#faq">FAQ</a>
-        <div class="language-switcher" role="group" aria-label="Pilih bahasa">
-          <button type="button" data-language="ms" aria-pressed="true">BM</button>
-          <button type="button" data-language="en" aria-pressed="false">EN</button>
+        <div class="nav-tools">
+          <div class="language-switcher" role="group" aria-label="Pilih bahasa">
+            <button type="button" data-language="ms" aria-pressed="true">BM</button>
+            <button type="button" data-language="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="nav-login" href="https://dash.terasetia.com/login">Log masuk</a>
+          <a class="button button-sm" href="https://dash.terasetia.com/register" data-cta="nav-signup">Mula percuma</a>
         </div>
-        <a class="nav-login" href="https://dash.terasetia.com/login">Log masuk</a>
-        <a class="button button-sm" href="https://dash.terasetia.com/register" data-cta="nav-signup">Mula percuma</a>
       </nav>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main">
-    <section class="hero section">
+    <section class="hero" data-hide-cta>
+      <div class="aurora a1" aria-hidden="true"></div><div class="aurora a2" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow"><span aria-hidden="true">●</span> WhatsApp Growth & Operations untuk Malaysia</span>
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>WhatsApp Growth & Operations untuk Malaysia</span>
           <h1>Satu sistem WhatsApp untuk <em>lead, booking, order</em> dan follow-up.</h1>
-          <p class="hero-lead">Bina automation dengan AI, jawab pertanyaan 24/7, susun customer dalam CRM dan gerakkan tindakan seterusnya—untuk bisnes produk, servis, appointment atau sales team.</p>
+          <p class="lead">Bina automation dengan AI, jawab pertanyaan 24/7, susun customer dalam CRM dan gerakkan tindakan seterusnya—untuk bisnes produk, servis, appointment atau sales team.</p>
           <div class="hero-actions">
-            <a class="button button-lg" href="https://dash.terasetia.com/register" data-cta="hero-signup">Mula percuma <span aria-hidden="true">→</span></a>
-            <a class="button button-ghost button-lg" href="#cara">Lihat cara ia berfungsi</a>
+            <a class="button button-lg" href="https://dash.terasetia.com/register" data-cta="hero-signup">Mula percuma <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <a class="button button-ghost button-lg" href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20nak%20tahu%20lebih%20lanjut." data-wa data-cta="wa-hero" target="_blank" rel="noopener"><svg class="i wa-icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Tanya kami di WhatsApp</span></a>
           </div>
-          <a class="wa-link" href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20nak%20tahu%20lebih%20lanjut." data-wa data-cta="wa-hero" target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a15 15 0 0 1-1.6-.6c-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg><span>Tanya kami di WhatsApp</span></a>
           <div class="micro-proof">
             <span>Free Forever</span>
             <span>Tiada kad diperlukan</span>
@@ -240,286 +263,221 @@
           </div>
         </div>
         <div class="hero-visual">
-          <div class="hero-glow" aria-hidden="true"></div>
-          <picture><source type="image/avif" srcset="img/12-multi-business-hero-v2-640.avif 640w, img/12-multi-business-hero-v2-1024.avif 1024w, img/12-multi-business-hero-v2-1672.avif 1672w" sizes="(min-width:900px) 700px, 125vw"><source type="image/webp" srcset="img/12-multi-business-hero-v2-640.webp 640w, img/12-multi-business-hero-v2-1024.webp 1024w, img/12-multi-business-hero-v2-1672.webp 1672w" sizes="(min-width:900px) 700px, 125vw"><img src="img/12-multi-business-hero-v2-1024.png" alt="Pelbagai jenis bisnes Malaysia mengurus customer melalui sistem WhatsApp" width="1672" height="941" fetchpriority="high" decoding="async"></picture>
+          <div class="browser tilt">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-url">dash.terasetia.com</span></div>
+            <div class="browser-body"><picture><source type="image/avif" srcset="img/15-ai-flow-generator-polished-640.avif 640w, img/15-ai-flow-generator-polished-1024.avif 1024w, img/15-ai-flow-generator-polished-1280.avif 1280w, img/15-ai-flow-generator-polished-1672.avif 1672w" sizes="(min-width:1000px) 640px, 100vw"><source type="image/webp" srcset="img/15-ai-flow-generator-polished-640.webp 640w, img/15-ai-flow-generator-polished-1024.webp 1024w, img/15-ai-flow-generator-polished-1280.webp 1280w, img/15-ai-flow-generator-polished-1672.webp 1672w" sizes="(min-width:1000px) 640px, 100vw"><img src="img/15-ai-flow-generator-polished-1024.png" alt="AI Flow Generator sebenar dalam Terasetia" width="1672" height="941" fetchpriority="high" decoding="async"></picture></div>
+          </div>
+          <div class="float status-chip" aria-hidden="true"><span class="ico"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></span><div><strong>Order baharu</strong><small>Masuk ke TeraOrder</small></div></div>
+          <div class="float chat-card" aria-hidden="true">
+            <span class="who">TeraAI</span>
+            <div class="bubble in">Hai, ada slot esok?</div>
+            <div class="bubble out">Ada! Pukul 10:00 atau 14:00?</div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="trust-bar" aria-label="Kelebihan utama">
-      <div class="container trust-grid">
-        <div><span class="trust-icon" aria-hidden="true">◎</span><strong>Official WhatsApp API</strong><small>Messaging yang lebih selamat</small></div>
-        <div><span class="trust-icon" aria-hidden="true">✦</span><strong>AI + Human</strong><small>Automasi tanpa hilang sentuhan</small></div>
-        <div><span class="trust-icon" aria-hidden="true">⌁</span><strong>Semua dalam satu</strong><small>Chat, CRM, order dan follow-up</small></div>
-        <div><span class="trust-icon" aria-hidden="true">MY</span><strong>Dibina untuk Malaysia</strong><small>Bahasa, workflow dan support lokal</small></div>
+      <div class="container trust-grid" data-stagger>
+        <div class="reveal"><span class="trust-icon" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><div><strong>Official WhatsApp API</strong><small>Messaging yang lebih selamat</small></div></div>
+        <div class="reveal"><span class="trust-icon" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg></span><div><strong>AI + Human</strong><small>Automasi tanpa hilang sentuhan</small></div></div>
+        <div class="reveal"><span class="trust-icon" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg></span><div><strong>Semua dalam satu</strong><small>Chat, CRM, order dan follow-up</small></div></div>
+        <div class="reveal"><span class="trust-icon" aria-hidden="true">MY</span><div><strong>Dibina untuk Malaysia</strong><small>Bahasa, workflow dan support lokal</small></div></div>
+      </div>
+    </section>
+
+    <!-- Social proof: keep hidden until REAL customer logos / testimonials exist. Do not invent any. Remove [hidden] to show. -->
+    <section class="proof" id="proof" hidden>
+      <div class="container">
+        <p class="proof-title">Dipercayai oleh</p>
+        <ul class="proof-logos"></ul>
       </div>
     </section>
 
     <section class="section pain-section" id="kelebihan">
-      <div class="container split-grid">
-        <div class="media-card reveal">
-          <picture><source type="image/avif" srcset="img/02-problem-overwhelmed-owner-640.avif 640w, img/02-problem-overwhelmed-owner-1024.avif 1024w, img/02-problem-overwhelmed-owner-1536.avif 1536w" sizes="(min-width:900px) 560px, 92vw"><source type="image/webp" srcset="img/02-problem-overwhelmed-owner-640.webp 640w, img/02-problem-overwhelmed-owner-1024.webp 1024w, img/02-problem-overwhelmed-owner-1536.webp 1536w" sizes="(min-width:900px) 560px, 92vw"><img src="img/02-problem-overwhelmed-owner-1024.png" alt="Owner bisnes mengurus chat, pesanan dan spreadsheet secara manual" loading="lazy" decoding="async" width="1536" height="1024"></picture>
-        </div>
-        <div class="section-copy reveal">
-          <span class="eyebrow">Masalah sebenar owner</span>
+      <div class="container split">
+        <div class="media-card reveal"><picture><source type="image/avif" srcset="img/02-problem-overwhelmed-owner-640.avif 640w, img/02-problem-overwhelmed-owner-1024.avif 1024w, img/02-problem-overwhelmed-owner-1280.avif 1280w, img/02-problem-overwhelmed-owner-1536.avif 1536w" sizes="(min-width:1000px) 640px, 100vw"><source type="image/webp" srcset="img/02-problem-overwhelmed-owner-640.webp 640w, img/02-problem-overwhelmed-owner-1024.webp 1024w, img/02-problem-overwhelmed-owner-1280.webp 1280w, img/02-problem-overwhelmed-owner-1536.webp 1536w" sizes="(min-width:1000px) 640px, 100vw"><img src="img/02-problem-overwhelmed-owner-1024.png" alt="Owner bisnes mengurus chat, pesanan dan spreadsheet secara manual" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
+        <div class="section-copy">
+          <div class="reveal"><span class="eyebrow"><span class="dot" aria-hidden="true"></span>Masalah sebenar owner</span>
           <h2>Berapa banyak peluang terlepas kerana lambat reply dan lupa tindakan seterusnya?</h2>
-          <p>Apabila chat, lead, booking, order dan follow-up berada di tempat berbeza, owner tetap perlu memantau semuanya sendiri.</p>
-          <ul class="pain-list">
-            <li><span>01</span><div><strong>Customer menunggu terlalu lama</strong><small>Pertanyaan masuk ketika team sibuk atau selepas waktu bekerja.</small></div></li>
-            <li><span>02</span><div><strong>Lead dan booking hilang dalam chat</strong><small>Tiada pipeline jelas untuk tahu siapa perlu di-follow-up.</small></div></li>
-            <li><span>03</span><div><strong>Team buat kerja berulang</strong><small>Soalan, reminder, booking dan status pesanan dijawab satu persatu.</small></div></li>
+          <p class="lead">Apabila chat, lead, booking, order dan follow-up berada di tempat berbeza, owner tetap perlu memantau semuanya sendiri.</p></div>
+          <ul class="pain-list" data-stagger>
+            <li class="reveal"><span>01</span><div><strong>Customer menunggu terlalu lama</strong><small>Pertanyaan masuk ketika team sibuk atau selepas waktu bekerja.</small></div></li>
+            <li class="reveal"><span>02</span><div><strong>Lead dan booking hilang dalam chat</strong><small>Tiada pipeline jelas untuk tahu siapa perlu di-follow-up.</small></div></li>
+            <li class="reveal"><span>03</span><div><strong>Team buat kerja berulang</strong><small>Soalan, reminder, booking dan status pesanan dijawab satu persatu.</small></div></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section class="section system-section" id="cara">
+    <section class="section section-dark" id="cara">
       <div class="container">
-        <div class="section-heading centered reveal">
-          <span class="eyebrow light">Satu customer journey</span>
+        <div class="section-head centered reveal">
+          <span class="eyebrow light"><span class="dot" aria-hidden="true"></span>Satu customer journey</span>
           <h2>Daripada mesej pertama hingga tindakan seterusnya—semuanya bersambung.</h2>
-          <p>Sama ada matlamat anda ialah lead, appointment, bayaran atau order, Terasetia menyatukan proses yang biasanya memerlukan banyak aplikasi.</p>
+          <p class="lead">Sama ada matlamat anda ialah lead, appointment, bayaran atau order, Terasetia menyatukan proses yang biasanya memerlukan banyak aplikasi.</p>
         </div>
-        <div class="system-image reveal">
-          <picture><source type="image/avif" srcset="img/03-how-it-works-system-flow-640.avif 640w, img/03-how-it-works-system-flow-1024.avif 1024w, img/03-how-it-works-system-flow-1942.avif 1942w" sizes="(min-width:1200px) 1180px, 100vw"><source type="image/webp" srcset="img/03-how-it-works-system-flow-640.webp 640w, img/03-how-it-works-system-flow-1024.webp 1024w, img/03-how-it-works-system-flow-1942.webp 1942w" sizes="(min-width:1200px) 1180px, 100vw"><img src="img/03-how-it-works-system-flow-1024.png" alt="Aliran broadcast, AI, human takeover, CRM, order dan follow-up" loading="lazy" decoding="async" width="1942" height="809"></picture>
-        </div>
-        <ol class="steps-grid compact-steps">
-          <li class="reveal"><span>1</span><strong>Customer masuk</strong></li>
-          <li class="reveal"><span>2</span><strong>AI jawab & tapis</strong></li>
-          <li class="reveal"><span>3</span><strong>Team ambil alih</strong></li>
-          <li class="reveal"><span>4</span><strong>Booking, order atau follow-up</strong></li>
+        <div class="system-frame reveal"><picture><source type="image/avif" srcset="img/03-how-it-works-system-flow-640.avif 640w, img/03-how-it-works-system-flow-1024.avif 1024w, img/03-how-it-works-system-flow-1280.avif 1280w, img/03-how-it-works-system-flow-1942.avif 1942w" sizes="(min-width:1200px) 1180px, 100vw"><source type="image/webp" srcset="img/03-how-it-works-system-flow-640.webp 640w, img/03-how-it-works-system-flow-1024.webp 1024w, img/03-how-it-works-system-flow-1280.webp 1280w, img/03-how-it-works-system-flow-1942.webp 1942w" sizes="(min-width:1200px) 1180px, 100vw"><img src="img/03-how-it-works-system-flow-1024.png" alt="Aliran broadcast, AI, human takeover, CRM, order dan follow-up" width="1942" height="809" loading="lazy" decoding="async"></picture></div>
+        <ol class="stepper on-dark" data-stagger>
+          <li class="reveal"><span class="num">1</span><strong>Customer masuk</strong></li>
+          <li class="reveal"><span class="num">2</span><strong>AI jawab & tapis</strong></li>
+          <li class="reveal"><span class="num">3</span><strong>Team ambil alih</strong></li>
+          <li class="reveal"><span class="num">4</span><strong>Booking, order atau follow-up</strong></li>
         </ol>
       </div>
     </section>
 
-    <section class="section product-section spotlight" id="ai-generator">
-      <div class="container product-grid">
-        <div class="product-copy reveal">
-          <span class="eyebrow">AI Flow Generator</span>
-          <h2>Describe sahaja. AI bina flow yang boleh anda edit.</h2>
-          <p>Pilih FAQ, lead, booking atau order. TeraAI hasilkan draft—anda semak sebelum live.</p>
-          <div class="mini-facts"><span>FAQ</span><span>Lead</span><span>Booking</span><span>Order</span></div>
-        </div>
-        <div class="product-media screenshot-media shot-left reveal">
-          <picture><source type="image/avif" srcset="img/15-ai-flow-generator-polished-640.avif 640w, img/15-ai-flow-generator-polished-1024.avif 1024w, img/15-ai-flow-generator-polished-1672.avif 1672w" sizes="(min-width:900px) 560px, 92vw"><source type="image/webp" srcset="img/15-ai-flow-generator-polished-640.webp 640w, img/15-ai-flow-generator-polished-1024.webp 1024w, img/15-ai-flow-generator-polished-1672.webp 1672w" sizes="(min-width:900px) 560px, 92vw"><img src="img/15-ai-flow-generator-polished-1024.png" alt="AI Flow Generator sebenar dalam Terasetia" loading="lazy" decoding="async" width="1672" height="941"></picture>
-        </div>
-      </div>
-    </section>
-
-    <section class="section screenshot-showcase">
+    <section class="section features-section" id="ai-generator">
       <div class="container">
-        <div class="section-heading centered compact-heading reveal">
-          <span class="eyebrow">Automation Flows</span>
-          <h2>Nampak semua flow. Hidupkan bila bersedia.</h2>
+        <div class="section-head centered reveal">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Fungsi utama</span>
+          <h2>Semua yang anda perlukan untuk jual melalui WhatsApp.</h2>
+          <p class="lead">Daripada AI yang membina flow hingga pipeline jualan—dalam satu dashboard.</p>
         </div>
-        <div class="wide-screenshot reveal"><picture><source type="image/avif" srcset="img/17-automation-flows-polished-640.avif 640w, img/17-automation-flows-polished-1024.avif 1024w, img/17-automation-flows-polished-1672.avif 1672w" sizes="(min-width:1200px) 1180px, 100vw"><source type="image/webp" srcset="img/17-automation-flows-polished-640.webp 640w, img/17-automation-flows-polished-1024.webp 1024w, img/17-automation-flows-polished-1672.webp 1672w" sizes="(min-width:1200px) 1180px, 100vw"><img src="img/17-automation-flows-polished-1024.png" alt="Senarai automation flows sebenar dalam Terasetia" loading="lazy" decoding="async" width="1672" height="941"></picture></div>
-      </div>
-    </section>
-
-    <section class="section product-section alt">
-      <div class="container product-grid reverse">
-        <div class="product-copy reveal">
-          <span class="eyebrow">Di dalam flow</span>
-          <h2>Customer mesej. Sistem terus bertindak.</h2>
-          <p>Flow mengumpul maklumat, mengikut pilihan customer, memproses bayaran dan menghantar order ke OMS secara automatik.</p>
-          <div class="mini-facts"><span>AI Extract Fields</span><span>COD</span><span>Online payment</span><span>OMS</span></div>
+        <div class="bento" data-stagger>
+        <article class="bento-card s7 reveal">
+          <div><span class="tag">AI Flow Generator</span><h3>Terangkan sahaja. AI bina flow yang boleh anda edit.</h3><p>Pilih FAQ, lead, booking atau order. TeraAI hasilkan draft—anda semak sebelum live.</p><div class="tags"><span>FAQ</span><span>Lead</span><span>Booking</span><span>Order</span></div></div>
+          <div class="shot"><picture><source type="image/avif" srcset="img/15-ai-flow-generator-polished-640.avif 640w, img/15-ai-flow-generator-polished-1024.avif 1024w, img/15-ai-flow-generator-polished-1280.avif 1280w, img/15-ai-flow-generator-polished-1672.avif 1672w" sizes="(min-width:1000px) 640px, 100vw"><source type="image/webp" srcset="img/15-ai-flow-generator-polished-640.webp 640w, img/15-ai-flow-generator-polished-1024.webp 1024w, img/15-ai-flow-generator-polished-1280.webp 1280w, img/15-ai-flow-generator-polished-1672.webp 1672w" sizes="(min-width:1000px) 640px, 100vw"><img src="img/15-ai-flow-generator-polished-1024.png" alt="AI Flow Generator sebenar dalam Terasetia" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+        </article>
+        <article class="bento-card s5 reveal">
+          <div><span class="tag">Flow automation</span><h3>Nampak semua flow. Hidupkan bila bersedia.</h3><p>Lihat status, bilangan run dan CTR setiap automation dalam satu senarai.</p></div>
+          <div class="shot"><picture><source type="image/avif" srcset="img/17-automation-flows-polished-640.avif 640w, img/17-automation-flows-polished-1024.avif 1024w, img/17-automation-flows-polished-1280.avif 1280w, img/17-automation-flows-polished-1672.avif 1672w" sizes="(min-width:1000px) 640px, 100vw"><source type="image/webp" srcset="img/17-automation-flows-polished-640.webp 640w, img/17-automation-flows-polished-1024.webp 1024w, img/17-automation-flows-polished-1280.webp 1280w, img/17-automation-flows-polished-1672.webp 1672w" sizes="(min-width:1000px) 640px, 100vw"><img src="img/17-automation-flows-polished-1024.png" alt="Senarai automation flows sebenar dalam Terasetia" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+        </article>
+        <article class="bento-card s5 reveal">
+          <div><span class="tag">Di dalam flow</span><h3>Customer mesej. Sistem terus bertindak.</h3><p>Flow mengumpul maklumat, mengikut pilihan customer, memproses bayaran dan menghantar order ke OMS secara automatik.</p><div class="tags"><span>AI Extract Fields</span><span>COD</span><span>Online payment</span><span>OMS</span></div></div>
+          <div class="shot"><picture><source type="image/avif" srcset="img/19-neat-flow-polished-640.avif 640w, img/19-neat-flow-polished-1024.avif 1024w, img/19-neat-flow-polished-1280.avif 1280w, img/19-neat-flow-polished-1672.avif 1672w" sizes="(min-width:1000px) 640px, 100vw"><source type="image/webp" srcset="img/19-neat-flow-polished-640.webp 640w, img/19-neat-flow-polished-1024.webp 1024w, img/19-neat-flow-polished-1280.webp 1280w, img/19-neat-flow-polished-1672.webp 1672w" sizes="(min-width:1000px) 640px, 100vw"><img src="img/19-neat-flow-polished-1024.png" alt="Flow automation Terasetia yang tersusun dari trigger hingga tindakan" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+        </article>
+        <article class="bento-card s7 reveal" id="sequences">
+          <div><span class="tag">Sequence automatik</span><h3>Prospek belum balas? Follow-up terus berjalan.</h3><p>Follow-up bermula berdasarkan tag, status order atau flow—dan berhenti secara automatik apabila objektif tercapai.</p><div class="tags"><span>Lead baru</span><span>Checkout</span><span>Langkah berjadual</span></div></div>
+          <div class="shot"><picture><source type="image/avif" srcset="img/16-sequences-polished-640.avif 640w, img/16-sequences-polished-1024.avif 1024w, img/16-sequences-polished-1280.avif 1280w, img/16-sequences-polished-1672.avif 1672w" sizes="(min-width:1000px) 640px, 100vw"><source type="image/webp" srcset="img/16-sequences-polished-640.webp 640w, img/16-sequences-polished-1024.webp 1024w, img/16-sequences-polished-1280.webp 1280w, img/16-sequences-polished-1672.webp 1672w" sizes="(min-width:1000px) 640px, 100vw"><img src="img/16-sequences-polished-1024.png" alt="Automated sequences sebenar dalam Terasetia" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+        </article>
+        <article class="bento-card s4 reveal">
+          <div><span class="tag">Broadcast rasmi</span><h3>Hantar mesej yang tepat kepada customer yang tepat.</h3><p>Bahagikan customer mengikut kumpulan, gunakan template Meta yang diluluskan dan pantau status mesej dihantar, diterima serta dibaca.</p><div class="tags"><span>Tersasar</span><span>Berjadual</span><span>Analitik</span></div></div>
+          <div class="shot"><picture><source type="image/avif" srcset="img/04-broadcast-product-mockup-640.avif 640w, img/04-broadcast-product-mockup-1024.avif 1024w, img/04-broadcast-product-mockup-1280.avif 1280w, img/04-broadcast-product-mockup-1672.avif 1672w" sizes="(min-width:1000px) 420px, 100vw"><source type="image/webp" srcset="img/04-broadcast-product-mockup-640.webp 640w, img/04-broadcast-product-mockup-1024.webp 1024w, img/04-broadcast-product-mockup-1280.webp 1280w, img/04-broadcast-product-mockup-1672.webp 1672w" sizes="(min-width:1000px) 420px, 100vw"><img src="img/04-broadcast-product-mockup-1024.png" alt="Broadcast builder Terasetia dengan audience dan delivery status" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+        </article>
+        <article class="bento-card s4 reveal">
+          <div><span class="tag">Otak Chatbot</span><h3>Customer bertanya. Sistem pilih jawapan yang paling sesuai.</h3><p>Soalan biasa dijawab melalui flow atau keyword. Jika tiada jawapan yang sepadan, TeraAI membantu—dan team boleh ambil alih bila perlu.</p><div class="tags"><span>Flows</span><span>Keywords</span><span>TeraAI</span></div></div>
+          <div class="shot"><picture><source type="image/avif" srcset="img/18-chatbot-brain-polished-640.avif 640w, img/18-chatbot-brain-polished-1024.avif 1024w, img/18-chatbot-brain-polished-1280.avif 1280w, img/18-chatbot-brain-polished-1672.avif 1672w" sizes="(min-width:1000px) 420px, 100vw"><source type="image/webp" srcset="img/18-chatbot-brain-polished-640.webp 640w, img/18-chatbot-brain-polished-1024.webp 1024w, img/18-chatbot-brain-polished-1280.webp 1280w, img/18-chatbot-brain-polished-1672.webp 1672w" sizes="(min-width:1000px) 420px, 100vw"><img src="img/18-chatbot-brain-polished-1024.png" alt="Keutamaan jawapan chatbot sebenar dalam Terasetia" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+        </article>
+        <article class="bento-card s4 reveal">
+          <div><span class="tag">Sub-chatbots</span><h3>Satu bot utama. Pakar berbeza untuk setiap topik.</h3><p>Route pricing, booking atau support kepada subchatbot yang paling sesuai.</p><div class="tags"><span>Routing intent</span><span>Bot pakar</span><span>Handover terkawal</span></div></div>
+          <div class="shot"><picture><source type="image/avif" srcset="img/20-subchatbots-polished-640.avif 640w, img/20-subchatbots-polished-1024.avif 1024w, img/20-subchatbots-polished-1280.avif 1280w, img/20-subchatbots-polished-1672.avif 1672w" sizes="(min-width:1000px) 420px, 100vw"><source type="image/webp" srcset="img/20-subchatbots-polished-640.webp 640w, img/20-subchatbots-polished-1024.webp 1024w, img/20-subchatbots-polished-1280.webp 1280w, img/20-subchatbots-polished-1672.webp 1672w" sizes="(min-width:1000px) 420px, 100vw"><img src="img/20-subchatbots-polished-1024.png" alt="Paparan Sub-chatbots sebenar dalam Terasetia" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+        </article>
+        <article class="bento-card s5 reveal">
+          <div><span class="tag">WhatsApp ke OMS</span><h3>Daripada “nak order” terus menjadi pesanan dalam TeraOrder.</h3><p>Kumpul detail, pilih COD atau CHIP, kemudian cipta order hanya selepas status disahkan.</p><div class="tags"><span>COD</span><span>CHIP</span><span>TeraOrder</span></div></div>
+          <div class="shot"><picture><source type="image/avif" srcset="img/21-teraorder-orders-polished-640.avif 640w, img/21-teraorder-orders-polished-1024.avif 1024w, img/21-teraorder-orders-polished-1280.avif 1280w, img/21-teraorder-orders-polished-1672.avif 1672w" sizes="(min-width:1000px) 640px, 100vw"><source type="image/webp" srcset="img/21-teraorder-orders-polished-640.webp 640w, img/21-teraorder-orders-polished-1024.webp 1024w, img/21-teraorder-orders-polished-1280.webp 1280w, img/21-teraorder-orders-polished-1672.webp 1672w" sizes="(min-width:1000px) 640px, 100vw"><img src="img/21-teraorder-orders-polished-1024.png" alt="Senarai order sebenar dalam TeraOrder dengan sumber WhatsApp, pembayaran dan status pesanan" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+        </article>
+        <article class="bento-card s7 reveal" id="pipeline">
+          <div><span class="tag">Sales Pipeline Fleksibel</span><h3>Setiap prospek jelas berada di peringkat mana.</h3><p>Susun database customer mengikut proses bisnes anda. Nama stage boleh ditukar dan contact boleh dipindahkan apabila deal bergerak.</p><div class="tags"><span>Nama stage boleh tukar</span><span>Pindah contact</span><span>Auto-detect AI</span></div></div>
+          <div class="shot"><picture><source type="image/avif" srcset="img/22-sales-pipeline-polished-640.avif 640w, img/22-sales-pipeline-polished-1024.avif 1024w, img/22-sales-pipeline-polished-1280.avif 1280w, img/22-sales-pipeline-polished-1672.avif 1672w" sizes="(min-width:1000px) 640px, 100vw"><source type="image/webp" srcset="img/22-sales-pipeline-polished-640.webp 640w, img/22-sales-pipeline-polished-1024.webp 1024w, img/22-sales-pipeline-polished-1280.webp 1280w, img/22-sales-pipeline-polished-1672.webp 1672w" sizes="(min-width:1000px) 640px, 100vw"><img src="img/22-sales-pipeline-polished-1024.png" alt="Sales Pipeline Terasetia dengan database prospek pada setiap peringkat" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+        </article>
         </div>
-        <div class="product-media screenshot-media shot-center reveal">
-          <picture><source type="image/avif" srcset="img/19-neat-flow-polished-640.avif 640w, img/19-neat-flow-polished-1024.avif 1024w, img/19-neat-flow-polished-1672.avif 1672w" sizes="(min-width:900px) 560px, 92vw"><source type="image/webp" srcset="img/19-neat-flow-polished-640.webp 640w, img/19-neat-flow-polished-1024.webp 1024w, img/19-neat-flow-polished-1672.webp 1672w" sizes="(min-width:900px) 560px, 92vw"><img src="img/19-neat-flow-polished-1024.png" alt="Flow automation Terasetia yang tersusun dari trigger hingga tindakan" loading="lazy" decoding="async" width="1672" height="941"></picture>
-        </div>
-      </div>
-    </section>
-
-    <section class="section product-section alt" id="sequences">
-      <div class="container product-grid reverse">
-        <div class="product-copy reveal">
-          <span class="eyebrow">Automated Sequences</span>
-          <h2>Prospek belum balas? Follow-up terus berjalan.</h2>
-          <p>Follow-up bermula berdasarkan tag, status order atau flow—dan berhenti secara automatik apabila objektif tercapai.</p>
-          <div class="mini-facts"><span>New lead</span><span>Checkout</span><span>Timed steps</span></div>
-        </div>
-        <div class="product-media screenshot-media shot-left reveal">
-          <picture><source type="image/avif" srcset="img/16-sequences-polished-640.avif 640w, img/16-sequences-polished-1024.avif 1024w, img/16-sequences-polished-1672.avif 1672w" sizes="(min-width:900px) 560px, 92vw"><source type="image/webp" srcset="img/16-sequences-polished-640.webp 640w, img/16-sequences-polished-1024.webp 1024w, img/16-sequences-polished-1672.webp 1672w" sizes="(min-width:900px) 560px, 92vw"><img src="img/16-sequences-polished-1024.png" alt="Automated sequences sebenar dalam Terasetia" loading="lazy" decoding="async" width="1672" height="941"></picture>
-        </div>
-      </div>
-    </section>
-
-    <section class="section product-section">
-      <div class="container product-grid">
-        <div class="product-copy reveal">
-          <span class="eyebrow">Official broadcast</span>
-          <h2>Hantar mesej yang tepat kepada customer yang tepat.</h2>
-          <p>Bahagikan customer mengikut kumpulan, gunakan template Meta yang diluluskan dan pantau status mesej dihantar, diterima serta dibaca.</p>
-          <div class="mini-facts"><span>Targeted</span><span>Scheduled</span><span>Analytics</span></div>
-        </div>
-        <div class="product-media focus-right reveal" id="broadcast-visual">
-          <picture><source type="image/avif" srcset="img/04-broadcast-product-mockup-640.avif 640w, img/04-broadcast-product-mockup-1024.avif 1024w, img/04-broadcast-product-mockup-1672.avif 1672w" sizes="(min-width:900px) 560px, 92vw"><source type="image/webp" srcset="img/04-broadcast-product-mockup-640.webp 640w, img/04-broadcast-product-mockup-1024.webp 1024w, img/04-broadcast-product-mockup-1672.webp 1672w" sizes="(min-width:900px) 560px, 92vw"><img src="img/04-broadcast-product-mockup-1024.png" alt="Broadcast builder Terasetia dengan audience dan delivery status" loading="lazy" decoding="async" width="1672" height="941"></picture>
-        </div>
-      </div>
-    </section>
-
-    <section class="section product-section alt">
-      <div class="container product-grid reverse">
-        <div class="product-copy reveal">
-          <span class="eyebrow">Otak Chatbot</span>
-          <h2>Customer bertanya. Sistem pilih jawapan yang paling sesuai.</h2>
-          <p>Soalan biasa dijawab melalui flow atau keyword. Jika tiada jawapan yang sepadan, TeraAI membantu—dan team boleh ambil alih bila perlu.</p>
-          <div class="mini-facts"><span>Flows</span><span>Keywords</span><span>TeraAI</span></div>
-        </div>
-        <div class="product-media screenshot-media shot-left reveal" id="terai-visual">
-          <picture><source type="image/avif" srcset="img/18-chatbot-brain-polished-640.avif 640w, img/18-chatbot-brain-polished-1024.avif 1024w, img/18-chatbot-brain-polished-1672.avif 1672w" sizes="(min-width:900px) 560px, 92vw"><source type="image/webp" srcset="img/18-chatbot-brain-polished-640.webp 640w, img/18-chatbot-brain-polished-1024.webp 1024w, img/18-chatbot-brain-polished-1672.webp 1672w" sizes="(min-width:900px) 560px, 92vw"><img src="img/18-chatbot-brain-polished-1024.png" alt="Keutamaan jawapan chatbot sebenar dalam Terasetia" loading="lazy" decoding="async" width="1672" height="941"></picture>
-        </div>
-      </div>
-    </section>
-
-    <section class="section product-section spotlight">
-      <div class="container product-grid">
-        <div class="product-copy reveal">
-          <span class="eyebrow">Sub-chatbots</span>
-          <h2>Satu bot utama. Pakar berbeza untuk setiap topik.</h2>
-          <p>Route pricing, booking atau support kepada subchatbot yang paling sesuai.</p>
-          <div class="mini-facts"><span>Intent routing</span><span>Specialist bot</span><span>Controlled handover</span></div>
-        </div>
-        <div class="product-media screenshot-media shot-left reveal">
-          <picture><source type="image/avif" srcset="img/20-subchatbots-polished-640.avif 640w, img/20-subchatbots-polished-1024.avif 1024w, img/20-subchatbots-polished-1672.avif 1672w" sizes="(min-width:900px) 560px, 92vw"><source type="image/webp" srcset="img/20-subchatbots-polished-640.webp 640w, img/20-subchatbots-polished-1024.webp 1024w, img/20-subchatbots-polished-1672.webp 1672w" sizes="(min-width:900px) 560px, 92vw"><img src="img/20-subchatbots-polished-1024.png" alt="Paparan Sub-chatbots sebenar dalam Terasetia" loading="lazy" decoding="async" width="1672" height="941"></picture>
-        </div>
-      </div>
-    </section>
-
-    <section class="section product-section">
-      <div class="container product-grid reverse">
-        <div class="product-copy reveal">
-          <span class="eyebrow">WhatsApp ke OMS</span>
-          <h2>Daripada “nak order” terus menjadi pesanan dalam TeraOrder.</h2>
-          <p>Kumpul detail, pilih COD atau CHIP, kemudian cipta order hanya selepas status disahkan.</p>
-          <div class="mini-facts"><span>COD</span><span>CHIP</span><span>TeraOrder</span></div>
-        </div>
-        <div class="product-media focus-center reveal" id="order-visual">
-          <picture><source type="image/avif" srcset="img/21-teraorder-orders-polished-640.avif 640w, img/21-teraorder-orders-polished-1024.avif 1024w, img/21-teraorder-orders-polished-1672.avif 1672w" sizes="(min-width:900px) 560px, 92vw"><source type="image/webp" srcset="img/21-teraorder-orders-polished-640.webp 640w, img/21-teraorder-orders-polished-1024.webp 1024w, img/21-teraorder-orders-polished-1672.webp 1672w" sizes="(min-width:900px) 560px, 92vw"><img src="img/21-teraorder-orders-polished-1024.png" alt="Senarai order sebenar dalam TeraOrder dengan sumber WhatsApp, pembayaran dan status pesanan" loading="lazy" decoding="async" width="1672" height="941"></picture>
-        </div>
-      </div>
-    </section>
-
-    <section class="section screenshot-showcase pipeline-showcase" id="pipeline">
-      <div class="container">
-        <div class="section-heading centered compact-heading pipeline-heading reveal">
-          <span class="eyebrow">Sales Pipeline Fleksibel</span>
-          <h2>Setiap prospek jelas berada di peringkat mana.</h2>
-          <p>Susun database customer mengikut proses bisnes anda. Nama stage boleh ditukar dan contact boleh dipindahkan apabila deal bergerak.</p>
-          <div class="mini-facts"><span>Nama stage boleh tukar</span><span>Pindah contact</span><span>Auto-detect AI</span></div>
-        </div>
-        <div class="wide-screenshot reveal"><picture><source type="image/avif" srcset="img/22-sales-pipeline-polished-640.avif 640w, img/22-sales-pipeline-polished-1024.avif 1024w, img/22-sales-pipeline-polished-1672.avif 1672w" sizes="(min-width:1200px) 1180px, 100vw"><source type="image/webp" srcset="img/22-sales-pipeline-polished-640.webp 640w, img/22-sales-pipeline-polished-1024.webp 1024w, img/22-sales-pipeline-polished-1672.webp 1672w" sizes="(min-width:1200px) 1180px, 100vw"><img src="img/22-sales-pipeline-polished-1024.png" alt="Sales Pipeline Terasetia dengan database prospek pada setiap peringkat" loading="lazy" decoding="async" width="1672" height="941"></picture></div>
       </div>
     </section>
 
     <section class="section terachat-section" id="terachat">
-      <div class="container product-grid">
-        <div class="product-copy reveal">
-          <span class="eyebrow light">TeraChat untuk Android</span>
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow light"><span class="dot" aria-hidden="true"></span>TeraChat untuk Android</span>
           <h2>Laptop tutup, operasi WhatsApp tetap berjalan.</h2>
-          <p>Layan WhatsApp rasmi, lihat tags dan ambil alih daripada AI terus dari Android.</p>
-          <div class="feature-pills">
-            <span>Light & dark mode</span><span>AI handover</span><span>CRM tags</span><span>Campaigns</span>
-          </div>
-          <a class="button button-light" href="https://dash.terasetia.com/register" data-cta="terachat-signup">Cuba Terasetia percuma <span aria-hidden="true">→</span></a>
+          <p class="lead">Layan WhatsApp rasmi, lihat tags dan ambil alih daripada AI terus dari Android.</p>
+          <div class="pills"><span>Light & dark mode</span><span>AI handover</span><span>CRM tags</span><span>Campaigns</span></div>
+          <a class="button button-light button-lg" href="https://dash.terasetia.com/register" data-cta="terachat-signup">Cuba Terasetia percuma <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="product-media focus-right reveal" id="terachat-visual">
-          <picture><source type="image/avif" srcset="img/11-terachat-real-ui-showcase-640.avif 640w, img/11-terachat-real-ui-showcase-1024.avif 1024w, img/11-terachat-real-ui-showcase-1672.avif 1672w" sizes="(min-width:900px) 560px, 92vw"><source type="image/webp" srcset="img/11-terachat-real-ui-showcase-640.webp 640w, img/11-terachat-real-ui-showcase-1024.webp 1024w, img/11-terachat-real-ui-showcase-1672.webp 1672w" sizes="(min-width:900px) 560px, 92vw"><img src="img/11-terachat-real-ui-showcase-1024.png" alt="TeraChat dalam light mode, dark mode dan paparan human intervention" loading="lazy" decoding="async" width="1672" height="941"></picture>
-        </div>
+        <div class="device-frame reveal"><picture><source type="image/avif" srcset="img/11-terachat-real-ui-showcase-640.avif 640w, img/11-terachat-real-ui-showcase-1024.avif 1024w, img/11-terachat-real-ui-showcase-1280.avif 1280w, img/11-terachat-real-ui-showcase-1672.avif 1672w" sizes="(min-width:1000px) 640px, 100vw"><source type="image/webp" srcset="img/11-terachat-real-ui-showcase-640.webp 640w, img/11-terachat-real-ui-showcase-1024.webp 1024w, img/11-terachat-real-ui-showcase-1280.webp 1280w, img/11-terachat-real-ui-showcase-1672.webp 1672w" sizes="(min-width:1000px) 640px, 100vw"><img src="img/11-terachat-real-ui-showcase-1024.png" alt="TeraChat dalam light mode, dark mode dan paparan human intervention" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
       </div>
     </section>
 
     <section class="section owner-section">
       <div class="container">
-        <div class="section-heading centered reveal">
-          <span class="eyebrow">Bukan untuk satu jenis bisnes sahaja</span>
+        <div class="section-head centered reveal">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Bukan untuk satu jenis bisnes sahaja</span>
           <h2>Jika customer menghubungi anda melalui WhatsApp, Terasetia boleh membantu.</h2>
         </div>
-        <div class="owner-image reveal">
-          <picture><source type="image/avif" srcset="img/14-service-business-use-cases-v2-640.avif 640w, img/14-service-business-use-cases-v2-1024.avif 1024w, img/14-service-business-use-cases-v2-1672.avif 1672w" sizes="(min-width:1200px) 1180px, 100vw"><source type="image/webp" srcset="img/14-service-business-use-cases-v2-640.webp 640w, img/14-service-business-use-cases-v2-1024.webp 1024w, img/14-service-business-use-cases-v2-1672.webp 1672w" sizes="(min-width:1200px) 1180px, 100vw"><img src="img/14-service-business-use-cases-v2-1024.png" alt="Klinik, automotive dan professional services menggunakan sistem WhatsApp" loading="lazy" decoding="async" width="1672" height="941"></picture>
-        </div>
-        <div class="use-case-grid">
-          <article><strong>Klinik & kecantikan</strong></article>
-          <article><strong>Property & automotive</strong></article>
-          <article><strong>Servis & konsultasi</strong></article>
-          <article><strong>Retail & wholesale</strong></article>
-          <article><strong>Pendidikan & latihan</strong></article>
-          <article><strong>Ecommerce</strong></article>
+        <div class="owner-image reveal"><picture><source type="image/avif" srcset="img/14-service-business-use-cases-v2-640.avif 640w, img/14-service-business-use-cases-v2-1024.avif 1024w, img/14-service-business-use-cases-v2-1280.avif 1280w, img/14-service-business-use-cases-v2-1672.avif 1672w" sizes="(min-width:1200px) 1180px, 100vw"><source type="image/webp" srcset="img/14-service-business-use-cases-v2-640.webp 640w, img/14-service-business-use-cases-v2-1024.webp 1024w, img/14-service-business-use-cases-v2-1280.webp 1280w, img/14-service-business-use-cases-v2-1672.webp 1672w" sizes="(min-width:1200px) 1180px, 100vw"><img src="img/14-service-business-use-cases-v2-1024.png" alt="Klinik, automotive dan professional services menggunakan sistem WhatsApp" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
+        <div class="use-case-grid" data-stagger>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><strong>Klinik & kecantikan</strong></article>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><strong>Property & automotive</strong></article>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-brief"/></svg><strong>Servis & konsultasi</strong></article>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bag"/></svg><strong>Retail & wholesale</strong></article>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><strong>Pendidikan & latihan</strong></article>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg><strong>Ecommerce</strong></article>
         </div>
       </div>
     </section>
 
     <section class="section setup-section">
       <div class="container">
-        <div class="section-heading centered reveal">
-          <span class="eyebrow light">Setup tanpa coding</span>
+        <div class="section-head centered reveal">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Setup tanpa coding</span>
           <h2>Daripada idea kepada automation dalam empat langkah.</h2>
         </div>
-        <ol class="setup-grid">
-          <li class="reveal"><span>1</span><strong>Sambung WhatsApp</strong></li>
-          <li class="reveal"><span>2</span><strong>Masukkan konteks</strong></li>
-          <li class="reveal"><span>3</span><strong>Generate dengan AI</strong></li>
-          <li class="reveal"><span>4</span><strong>Uji & aktifkan</strong></li>
+        <ol class="stepper" data-stagger>
+          <li class="reveal"><span class="num">1</span><strong>Sambung WhatsApp</strong></li>
+          <li class="reveal"><span class="num">2</span><strong>Masukkan konteks</strong></li>
+          <li class="reveal"><span class="num">3</span><strong>Generate dengan AI</strong></li>
+          <li class="reveal"><span class="num">4</span><strong>Uji & aktifkan</strong></li>
         </ol>
       </div>
     </section>
 
-    <section class="section feature-grid-section">
+    <section class="section platform-section">
       <div class="container">
-        <div class="section-heading centered reveal">
-          <span class="eyebrow">Satu platform</span>
+        <div class="section-head centered reveal">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Satu platform</span>
           <h2>Dan semua tools penting dalam satu tempat.</h2>
         </div>
-        <div class="feature-grid">
-          <article class="reveal"><span aria-hidden="true">◉</span><h3>Unified Inbox</h3></article>
-          <article class="reveal"><span aria-hidden="true">⌁</span><h3>WhatsApp CRM</h3></article>
-          <article class="reveal"><span aria-hidden="true">▥</span><h3>Sales Pipeline</h3></article>
-          <article class="reveal"><span aria-hidden="true">▰</span><h3>Analytics</h3></article>
-          <article class="reveal"><span aria-hidden="true">⌘</span><h3>API & Webhooks</h3></article>
-          <article class="reveal"><span aria-hidden="true">♙</span><h3>Team Access</h3></article>
+        <div class="feature-grid" data-stagger>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg><h3>Unified Inbox</h3></article>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-users"/></svg><h3>WhatsApp CRM</h3></article>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-columns"/></svg><h3>Sales Pipeline</h3></article>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><h3>Analytics</h3></article>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><h3>API & Webhooks</h3></article>
+          <article class="reveal"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><h3>Team Access</h3></article>
         </div>
       </div>
     </section>
 
-    <section class="section pricing-section" id="harga">
+    <section class="section pricing-section" id="harga" data-hide-cta>
       <div class="container">
-        <div class="section-heading centered reveal">
-          <span class="eyebrow">Harga yang mudah difahami</span>
+        <div class="section-head centered reveal">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Harga yang mudah difahami</span>
           <h2>Mula percuma. Upgrade apabila bersedia untuk live.</h2>
-          <p>Terokai sistem dahulu tanpa kad dan tanpa trial yang tamat.</p>
+          <p class="lead">Terokai sistem dahulu tanpa kad dan tanpa trial yang tamat.</p>
         </div>
-        <div class="pricing-grid">
+        <div class="pricing-grid" data-stagger>
           <article class="price-card reveal">
-            <div><span class="plan-tag">Untuk cuba platform</span><h3>Free Forever</h3><p>Cuba CRM, chatbot playground dan asas platform.</p></div>
+            <div><span class="plan-tag">Untuk cuba platform</span><h3>Free Forever</h3><p class="desc">Cuba CRM, chatbot playground dan asas platform.</p></div>
             <div class="price"><strong>RM0</strong><span>selamanya</span></div>
+            <div class="per-day muted">Tiada kad diperlukan</div>
             <a class="button button-ghost full" href="https://dash.terasetia.com/register" data-cta="free-plan">Mula percuma</a>
             <ul>
-              <li>100 contact conversations</li>
-              <li>Basic analytics dan CRM</li>
-              <li>1 user seat</li>
-              <li>1 chatbot profile</li>
+              <li>100 perbualan kenalan</li>
+              <li>Analitik asas dan CRM</li>
+              <li>1 pengguna</li>
+              <li>1 profil chatbot</li>
               <li>Playground sandbox (tiada nombor WhatsApp live)</li>
-              <li>Webhooks dan API access</li>
+              <li>Webhooks dan akses API</li>
             </ul>
           </article>
           <article class="price-card popular reveal">
             <div class="popular-label">Paling popular</div>
-            <div><span class="plan-tag">Untuk bisnes yang mahu berkembang</span><h3>Pro Subscription</h3><p>Live WhatsApp, AI dan automation untuk team sales.</p></div>
+            <div><span class="plan-tag">Untuk bisnes yang mahu berkembang</span><h3>Pro Subscription</h3><p class="desc">Live WhatsApp, AI dan automation untuk team sales.</p></div>
             <div class="price"><strong>RM199</strong><span>/ bulan</span></div>
             <div class="per-day">Kurang daripada RM7 sehari</div>
-            <a class="button full" href="https://dash.terasetia.com/register" data-cta="pro-plan">Aktifkan Terasetia Pro <span aria-hidden="true">→</span></a>
+            <a class="button button-light full" href="https://dash.terasetia.com/register" data-cta="pro-plan">Aktifkan Terasetia Pro <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
             <ul>
-              <li>Unlimited contact conversations</li>
-              <li>Full analytics, CRM dan pipeline</li>
-              <li>AI chatbot dan automation sequences</li>
-              <li>5 user seats</li>
-              <li>1 WhatsApp Business account</li>
-              <li>3 chatbot profiles</li>
+              <li>Perbualan kenalan tanpa had</li>
+              <li>Analitik penuh, CRM dan pipeline</li>
+              <li>Chatbot AI dan sequence automatik</li>
+              <li>5 pengguna</li>
+              <li>1 akaun WhatsApp Business</li>
+              <li>3 profil chatbot</li>
               <li>Webhooks, API dan TeraOrder</li>
             </ul>
           </article>
         </div>
-        <div class="wa-row"><a class="wa-link" href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20nak%20tahu%20lebih%20lanjut." data-wa data-cta="wa-pricing" target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a15 15 0 0 1-1.6-.6c-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg><span>Tanya kami di WhatsApp</span></a></div>
+        <div class="wa-row"><a class="wa-link" href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20nak%20tahu%20lebih%20lanjut." data-wa data-cta="wa-pricing" target="_blank" rel="noopener"><svg class="i wa-icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Tanya kami di WhatsApp</span></a></div>
         <p class="pricing-note">Caj Meta/WhatsApp, broadcast wallet, AI token atau add-on tertentu mungkin berasingan mengikut penggunaan. Semak butiran semasa sebelum mengaktifkan pelan.</p>
       </div>
     </section>
@@ -527,46 +485,50 @@
     <section class="section faq-section" id="faq">
       <div class="container faq-grid">
         <div class="faq-intro reveal">
-          <span class="eyebrow">Soalan biasa</span>
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Soalan biasa</span>
           <h2>Sebelum anda sambungkan WhatsApp.</h2>
           <p>Masih ada soalan? Mulakan Free Forever dan terokai dashboard dahulu.</p>
-          <a class="text-link" href="https://dash.terasetia.com/register" data-cta="faq-signup">Buka akaun percuma →</a>
+          <a class="text-link" href="https://dash.terasetia.com/register" data-cta="faq-signup">Buka akaun percuma <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><br>
+          <a class="wa-link" href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20nak%20tahu%20lebih%20lanjut." data-wa data-cta="wa-faq" target="_blank" rel="noopener"><svg class="i wa-icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Tanya kami di WhatsApp</span></a>
         </div>
         <div class="faq-list reveal">
-          <details open><summary>Adakah Terasetia menggunakan WhatsApp rasmi?</summary><p>Ya. Terasetia dibina untuk laluan WhatsApp Business API dengan approved templates, quality monitoring dan messaging limits daripada Meta.</p></details>
-          <details><summary>Boleh kekalkan nombor WhatsApp Business sedia ada?</summary><p>Terasetia menyediakan pilihan Coexistence untuk nombor yang layak, atau anda boleh menggunakan nombor baru melalui Cloud API. Kelayakan akan disemak semasa sambungan.</p></details>
-          <details><summary>Boleh sambung nombor WhatsApp sebenar dengan pelan percuma?</summary><p>Tidak. Pelan Free Forever menggunakan playground sandbox tanpa nombor WhatsApp live. Untuk menyambung nombor sebenar, anda perlukan pelan Pro atau add-on akaun WhatsApp tambahan (RM97).</p></details>
-          <details><summary>Adakah saya perlu tahu coding?</summary><p>Tidak. Nombor, templates, chatbot, automation dan campaigns boleh dikonfigurasi melalui dashboard.</p></details>
-          <details><summary>Apa yang AI Automation Generator boleh bina?</summary><p>Anda boleh meminta AI menyediakan draft flow untuk FAQ, lead qualification, booking atau appointment, serta order dengan COD atau bayaran online. Draft boleh diedit dan tidak akan live sehingga anda mengaktifkannya.</p></details>
-          <details><summary>Adakah Terasetia hanya untuk bisnes ecommerce?</summary><p>Tidak. Flow boleh disesuaikan untuk bisnes servis, klinik, kecantikan, property, automotive, pendidikan, retail dan mana-mana operasi yang menerima pertanyaan atau lead melalui WhatsApp.</p></details>
-          <details><summary>Bila AI akan serahkan chat kepada manusia?</summary><p>AI boleh menyerahkan conversation apabila tidak yakin, apabila flow menetapkan handover atau apabila agent memilih Intervene.</p></details>
-          <details><summary>Boleh urus WhatsApp tanpa membuka laptop?</summary><p>Ya. TeraChat untuk Android membolehkan team melihat inbox, filter conversation, melihat CRM tags dan mengambil alih chat daripada AI.</p></details>
-          <details><summary>Ada caj lain selain langganan?</summary><p>Penggunaan Meta/WhatsApp, broadcast wallet, AI tokens dan add-ons boleh mempunyai caj berasingan. Kos sebenar bergantung pada penggunaan dan kategori mesej.</p></details>
+          <details name="faq" open><summary>Adakah Terasetia menggunakan WhatsApp rasmi?</summary><p>Ya. Terasetia dibina untuk laluan WhatsApp Business API dengan approved templates, quality monitoring dan messaging limits daripada Meta.</p></details>
+<details name="faq"><summary>Boleh kekalkan nombor WhatsApp Business sedia ada?</summary><p>Terasetia menyediakan pilihan Coexistence untuk nombor yang layak, atau anda boleh menggunakan nombor baru melalui Cloud API. Kelayakan akan disemak semasa sambungan.</p></details>
+<details name="faq"><summary>Boleh sambung nombor WhatsApp sebenar dengan pelan percuma?</summary><p>Tidak. Pelan Free Forever menggunakan playground sandbox tanpa nombor WhatsApp live. Untuk menyambung nombor sebenar, anda perlukan pelan Pro atau add-on akaun WhatsApp tambahan (RM97).</p></details>
+<details name="faq"><summary>Adakah saya perlu tahu coding?</summary><p>Tidak. Nombor, templates, chatbot, automation dan campaigns boleh dikonfigurasi melalui dashboard.</p></details>
+<details name="faq"><summary>Apa yang AI Automation Generator boleh bina?</summary><p>Anda boleh meminta AI menyediakan draft flow untuk FAQ, lead qualification, booking atau appointment, serta order dengan COD atau bayaran online. Draft boleh diedit dan tidak akan live sehingga anda mengaktifkannya.</p></details>
+<details name="faq"><summary>Adakah Terasetia hanya untuk bisnes ecommerce?</summary><p>Tidak. Flow boleh disesuaikan untuk bisnes servis, klinik, kecantikan, property, automotive, pendidikan, retail dan mana-mana operasi yang menerima pertanyaan atau lead melalui WhatsApp.</p></details>
+<details name="faq"><summary>Bila AI akan serahkan chat kepada manusia?</summary><p>AI boleh menyerahkan conversation apabila tidak yakin, apabila flow menetapkan handover atau apabila agent memilih Intervene.</p></details>
+<details name="faq"><summary>Boleh urus WhatsApp tanpa membuka laptop?</summary><p>Ya. TeraChat untuk Android membolehkan team melihat inbox, filter conversation, melihat CRM tags dan mengambil alih chat daripada AI.</p></details>
+<details name="faq"><summary>Ada caj lain selain langganan?</summary><p>Penggunaan Meta/WhatsApp, broadcast wallet, AI tokens dan add-ons boleh mempunyai caj berasingan. Kos sebenar bergantung pada penggunaan dan kategori mesej.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="final-cta">
-      <picture><source type="image/avif" srcset="img/10-final-cta-business-growth-640.avif 640w, img/10-final-cta-business-growth-1024.avif 1024w, img/10-final-cta-business-growth-1774.avif 1774w" sizes="100vw"><source type="image/webp" srcset="img/10-final-cta-business-growth-640.webp 640w, img/10-final-cta-business-growth-1024.webp 1024w, img/10-final-cta-business-growth-1774.webp 1774w" sizes="100vw"><img src="img/10-final-cta-business-growth-1024.png" alt="Owner bisnes mengurus sales melalui telefon sementara team memproses order" loading="lazy" decoding="async" width="1774" height="887"></picture>
-      <div class="final-overlay"></div>
-      <div class="container final-content reveal">
-        <span class="eyebrow light">Mula hari ini</span>
-        <h2>Jangan biarkan peluang customer berhenti setakat satu chat.</h2>
-        <p>Bina sistem WhatsApp yang menjawab, menyusun lead, mengurus booking atau order dan membuat follow-up bersama team anda.</p>
-        <div class="hero-actions">
-          <a class="button button-light button-lg" href="https://dash.terasetia.com/register" data-cta="final-signup">Mula percuma sekarang <span aria-hidden="true">→</span></a>
-          <a class="button button-dark-ghost button-lg" href="#harga">Lihat pelan</a>
+    <section class="final-cta" data-hide-cta>
+      <div class="container">
+        <div class="final-card reveal">
+          <picture><source type="image/avif" srcset="img/10-final-cta-business-growth-640.avif 640w, img/10-final-cta-business-growth-1024.avif 1024w, img/10-final-cta-business-growth-1280.avif 1280w, img/10-final-cta-business-growth-1774.avif 1774w" sizes="(min-width:1200px) 1180px, 100vw"><source type="image/webp" srcset="img/10-final-cta-business-growth-640.webp 640w, img/10-final-cta-business-growth-1024.webp 1024w, img/10-final-cta-business-growth-1280.webp 1280w, img/10-final-cta-business-growth-1774.webp 1774w" sizes="(min-width:1200px) 1180px, 100vw"><img src="img/10-final-cta-business-growth-1024.png" alt="Owner bisnes mengurus sales melalui telefon sementara team memproses order" width="1774" height="887" loading="lazy" decoding="async"></picture>
+          <div class="final-overlay"></div>
+          <div class="final-content">
+            <span class="eyebrow light"><span class="dot" aria-hidden="true"></span>Mula hari ini</span>
+            <h2>Jangan biarkan peluang customer berhenti setakat satu chat.</h2>
+            <p>Bina sistem WhatsApp yang menjawab, menyusun lead, mengurus booking atau order dan membuat follow-up bersama team anda.</p>
+            <div class="hero-actions">
+              <a class="button button-light button-lg" href="https://dash.terasetia.com/register" data-cta="final-signup">Mula percuma sekarang <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+              <a class="button button-glass button-lg" href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20nak%20tahu%20lebih%20lanjut." data-wa data-cta="wa-final" target="_blank" rel="noopener"><svg class="i wa-icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Tanya kami di WhatsApp</span></a>
+            </div>
+            <div class="micro-proof"><span>Tiada kad</span><span>Tiada trial expiry</span><span>Upgrade bila bersedia</span></div>
+          </div>
         </div>
-        <a class="wa-link wa-light" href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20nak%20tahu%20lebih%20lanjut." data-wa data-cta="wa-final" target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1a15 15 0 0 1-1.6-.6c-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg><span>Tanya kami di WhatsApp</span></a>
-        <div class="micro-proof light-proof"><span>Tiada kad</span><span>Tiada trial expiry</span><span>Upgrade bila bersedia</span></div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-hide-cta>
     <div class="container footer-grid">
       <div>
-        <a class="brand footer-brand" href="#top"><img class="brand-logo" src="img/logo-72.png" srcset="img/logo-72.png 2x, img/logo-108.png 3x" alt="" width="36" height="36" decoding="async"><span>Terasetia</span></a>
+        <a class="brand footer-brand" href="#top"><img class="brand-logo" src="img/logo-72.png" srcset="img/logo-72.png 2x, img/logo-108.png 3x" alt="" width="34" height="34" loading="lazy" decoding="async"><span>Terasetia</span></a>
         <p>Sistem WhatsApp untuk lead, booking, order dan follow-up bisnes Malaysia.</p>
       </div>
       <div><strong>Product</strong><a href="#ai-generator">AI Automation</a><a href="#sequences">Sequences</a><a href="#pipeline">Pipeline</a><a href="#terachat">TeraChat</a><a href="#harga">Pricing</a></div>
@@ -576,14 +538,14 @@
     <div class="container footer-company">
       <p class="footer-owner">Terasetia adalah hak milik dan diuruskan sepenuhnya oleh <strong>TERA DIGITAL SOLUTION</strong> 202603143392 (NS0323558-M)</p>
       <address><span>Alamat:</span> 26-1 JALAN BIDARA 9/2 SAUJANA UTAMA 3, 47000 SUNGAI BULOH, SELANGOR · <a href="mailto:support@teradigitalsolution.com">support@teradigitalsolution.com</a> · <a href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20nak%20tahu%20lebih%20lanjut." data-wa data-cta="wa-footer" target="_blank" rel="noopener">WhatsApp +601115657027</a></address>
+      <div class="footer-bottom"><span>© <span id="year"></span> Tera Digital Solution. <span>Hak Cipta Terpelihara.</span></span><a href="#top">Kembali ke atas ↑</a></div>
     </div>
-    <div class="container footer-bottom"><span>© <span id="year"></span> Tera Digital Solution. <span>Hak Cipta Terpelihara.</span></span><a href="#top">Kembali ke atas ↑</a></div>
   </footer>
 
   <div class="mobile-cta" role="complementary" aria-label="Tindakan mudah alih">
-    <a class="button button-sm" href="https://dash.terasetia.com/register" data-cta="mobile-sticky">Mula percuma →</a>
+    <a class="button" href="https://dash.terasetia.com/register" data-cta="mobile-sticky">Mula percuma <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
   </div>
 
-  <script src="script.js?v=43160e13"></script>
+  <script src="script.js?v=b63e06e7"></script>
 </body>
 </html>
