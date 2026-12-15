@@ -198,7 +198,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .col h4 i{font-style:normal;color:#fff}
 .col-won::after{content:"";position:absolute;inset:-1px;border-radius:13px;border:1px solid var(--lime);box-shadow:0 0 26px rgba(190,242,100,.4);opacity:0;transition:opacity .5s}
 .col-won.hit::after{opacity:1}
-.pcard{position:absolute;left:6px;top:36px;width:calc((100% - 16px)/3 - 12px);display:flex;align-items:center;gap:6px;padding:6px;border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 8px 20px -6px rgba(0,0,0,.5);opacity:0;transform:translate(calc(var(--c,0)*(100% + 20px)),-10px);transition:opacity .4s,transform .8s var(--ease),background-color .4s}
+.pcard{position:absolute;left:6px;top:36px;width:calc((100% - 16px)/3 - 12px);display:flex;align-items:center;gap:6px;padding:6px;border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 8px 20px -6px rgba(0,0,0,.5);opacity:0;transform:translate(calc(var(--c,0)*(100% + 20px)),-10px) scale(.9);transition:transform .8s var(--ease)}
 .pcard.show{opacity:1;transform:translate(calc(var(--c,0)*(100% + 20px)),0)}
 .pcard.won{background:var(--lime)}
 .pcard.c2{--c:2}
