@@ -580,3 +580,4 @@ body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){
   .mobile-cta{transition:none}
 }
+.error-page{min-height:70vh;display:grid;place-items:center;text-align:center}.error-page .hero-lead{margin-inline:auto}
