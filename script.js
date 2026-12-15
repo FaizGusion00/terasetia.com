@@ -1,3 +1,44 @@
+// ---- Attribution: keep ?ref= and campaign params through to dash.terasetia.com ----
+const ATTRIBUTION_KEYS = ['ref', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+const SESSION_KEY = 'terasetia-attribution';
+const REF_KEY = 'terasetia-ref';
+const REF_TTL_MS = 60 * 24 * 60 * 60 * 1000; // same 60 days the app remembers a referral code
+const cleanParam = (value) => String(value).replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 120);
+const readStore = (storage, key) => { try { return JSON.parse(storage.getItem(key) || 'null'); } catch (_) { return null; } };
+const writeStore = (storage, key, value) => { try { storage.setItem(key, JSON.stringify(value)); } catch (_) {} };
+
+const attribution = (() => {
+  const query = new URLSearchParams(window.location.search);
+  const stored = readStore(sessionStorage, SESSION_KEY) || {};
+  const fresh = {};
+  ATTRIBUTION_KEYS.forEach((key) => {
+    const value = cleanParam(query.get(key) || '');
+    if (value) fresh[key] = value;
+  });
+  const merged = { ...stored, ...fresh };
+  if (!merged.ref) {
+    const savedRef = readStore(localStorage, REF_KEY);
+    if (savedRef && savedRef.value && savedRef.expires > Date.now()) merged.ref = savedRef.value;
+  }
+  if (Object.keys(fresh).length) writeStore(sessionStorage, SESSION_KEY, merged);
+  if (fresh.ref) writeStore(localStorage, REF_KEY, { value: fresh.ref, expires: Date.now() + REF_TTL_MS });
+  return merged;
+})();
+
+document.querySelectorAll('a[href^="https://dash.terasetia.com/"]').forEach((link) => {
+  const url = new URL(link.href);
+  if (url.pathname !== '/register' && url.pathname !== '/login') return;
+  Object.entries(attribution).forEach(([key, value]) => {
+    if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+  });
+  link.href = url.toString();
+});
+
+// ---- Language-aware labels ----
+let currentLang = 'ms';
+const menuLabels = { ms: { open: 'Buka menu', close: 'Tutup menu' }, en: { open: 'Open menu', close: 'Close menu' } };
+const whatsappText = { ms: 'Hai Terasetia, saya nak tahu lebih lanjut.', en: 'Hi Terasetia, I would like to know more.' };
+
 const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-button');
 const nav = document.querySelector('.main-nav');
@@ -33,6 +74,21 @@ if ('IntersectionObserver' in window) {
     });
   }, { threshold: 0.12 });
 
+  const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => {
+        if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  navLinks.forEach((link) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) spy.observe(target);
+  });
+
   document.documentElement.classList.add('reveal-ready');
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
   document.querySelectorAll('.reveal').forEach((el) => {
@@ -40,17 +96,21 @@ if ('IntersectionObserver' in window) {
   });
 }
 
+const setMenuLabel = () => {
+  menuButton?.setAttribute('aria-label', menuLabels[currentLang][nav?.classList.contains('open') ? 'close' : 'open']);
+};
+
 menuButton?.addEventListener('click', () => {
   if (!nav) return;
   const open = nav.classList.toggle('open');
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+  setMenuLabel();
 });
 
 const closeMenu = () => {
   nav?.classList.remove('open');
   menuButton?.setAttribute('aria-expanded', 'false');
-  menuButton?.setAttribute('aria-label', 'Buka menu');
+  setMenuLabel();
 };
 
 nav?.querySelectorAll('a').forEach((link) => {
@@ -74,6 +134,9 @@ document.querySelectorAll('[data-cta]').forEach((cta) => {
   cta.addEventListener('click', () => {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'cta_click', cta_location: cta.dataset.cta });
+    // Cookie-less analytics (Plausible / Umami) pick the same event up once their script is added to <head>.
+    if (typeof window.plausible === 'function') window.plausible('cta_click', { props: { cta_location: cta.dataset.cta } });
+    if (window.umami && typeof window.umami.track === 'function') window.umami.track('cta_click', { cta_location: cta.dataset.cta });
   });
 });
 
@@ -82,8 +145,9 @@ const englishText = {
   'Baru:': 'New:',
   'Bina automation dengan AI': 'Build automations with AI',
   'Lihat AI Generator': 'See AI Generator',
-  'Kelebihan': 'Benefits',
+  'Masalah': 'Problem',
   'Cara berfungsi': 'How it works',
+  'Fungsi': 'Features',
   'Harga': 'Pricing',
   'Log masuk': 'Log in',
   'Mula percuma': 'Start free',
@@ -92,8 +156,11 @@ const englishText = {
   'dan follow-up.': 'and follow-up.',
   'Bina automation dengan AI, jawab pertanyaan 24/7, susun customer dalam CRM dan gerakkan tindakan seterusnya—untuk bisnes produk, servis, appointment atau sales team.': 'Build AI automations, answer enquiries 24/7, organise customers in a CRM and move every next action forward—for product businesses, services, appointments or sales teams.',
   'Lihat cara ia berfungsi': 'See how it works',
-  '✓ Tiada kad diperlukan': '✓ No card required',
-  '✓ Setup tanpa coding': '✓ No-code setup',
+  'Tanya kami di WhatsApp': 'Chat with us on WhatsApp',
+  'Tiada kad diperlukan': 'No card required',
+  'Tiada kad': 'No card',
+  'Tiada trial expiry': 'No expiring trial',
+  'Upgrade bila bersedia': 'Upgrade when ready',
   'Messaging yang lebih selamat': 'Safer, official messaging',
   'Automasi tanpa hilang sentuhan': 'Automate without losing the human touch',
   'Semua dalam satu': 'Everything in one place',
@@ -161,12 +228,13 @@ const englishText = {
   'Harga yang mudah difahami': 'Straightforward pricing',
   'Mula percuma. Upgrade apabila bersedia untuk live.': 'Start free. Upgrade when you are ready to go live.',
   'Terokai sistem dahulu tanpa kad dan tanpa trial yang tamat.': 'Explore the platform first—no card and no expiring trial.',
-  'Untuk mula': 'To get started',
+  'Untuk cuba platform': 'To try the platform',
   'Cuba CRM, chatbot playground dan asas platform.': 'Explore the CRM, chatbot playground and platform essentials.',
   'selamanya': 'forever',
   '100 contact conversations': '100 contact conversations',
   'Basic analytics dan CRM': 'Basic analytics and CRM',
   'Webhooks dan API access': 'Webhooks and API access',
+  'Playground sandbox (tiada nombor WhatsApp live)': 'Playground sandbox (no live WhatsApp number)',
   'Paling popular': 'Most popular',
   'Untuk bisnes yang mahu berkembang': 'For growing businesses',
   'Live WhatsApp, AI dan automation untuk team sales.': 'Live WhatsApp, AI and automation for sales teams.',
@@ -186,6 +254,8 @@ const englishText = {
   'Ya. Terasetia dibina untuk laluan WhatsApp Business API dengan approved templates, quality monitoring dan messaging limits daripada Meta.': 'Yes. Terasetia is built for the WhatsApp Business API with Meta-approved templates, quality monitoring and messaging limits.',
   'Boleh kekalkan nombor WhatsApp Business sedia ada?': 'Can I keep my existing WhatsApp Business number?',
   'Terasetia menyediakan pilihan Coexistence untuk nombor yang layak, atau anda boleh menggunakan nombor baru melalui Cloud API. Kelayakan akan disemak semasa sambungan.': 'Terasetia offers Coexistence for eligible numbers, or you can use a new number through the Cloud API. Eligibility is checked during connection.',
+  'Boleh sambung nombor WhatsApp sebenar dengan pelan percuma?': 'Can I connect a real WhatsApp number on the free plan?',
+  'Tidak. Pelan Free Forever menggunakan playground sandbox tanpa nombor WhatsApp live. Untuk menyambung nombor sebenar, anda perlukan pelan Pro atau add-on akaun WhatsApp tambahan (RM97).': 'No. Free Forever uses a playground sandbox without a live WhatsApp number. To connect a real number you need the Pro plan or an extra WhatsApp account add-on (RM97).',
   'Adakah saya perlu tahu coding?': 'Do I need to know how to code?',
   'Tidak. Nombor, templates, chatbot, automation dan campaigns boleh dikonfigurasi melalui dashboard.': 'No. Numbers, templates, chatbots, automations and campaigns can be configured through the dashboard.',
   'Apa yang AI Automation Generator boleh bina?': 'What can the AI Automation Generator build?',
@@ -203,14 +273,28 @@ const englishText = {
   'Bina sistem WhatsApp yang menjawab, menyusun lead, mengurus booking atau order dan membuat follow-up bersama team anda.': 'Build a WhatsApp system that answers, organises leads, manages bookings or orders and follows up alongside your team.',
   'Mula percuma sekarang': 'Start free now',
   'Lihat pelan': 'View plans',
-  '✓ Tiada kad': '✓ No card',
-  '✓ Tiada trial expiry': '✓ No trial expiry',
-  '✓ Upgrade bila bersedia': '✓ Upgrade when ready',
   'Sistem WhatsApp untuk lead, booking, order dan follow-up bisnes Malaysia.': 'A WhatsApp system for leads, bookings, orders and follow-up for Malaysian businesses.',
   'Create account': 'Create account',
   'Kembali ke atas ↑': 'Back to top ↑',
-  'Mula percuma →': 'Start free →'
+  'Mula percuma →': 'Start free →',
+  'Terasetia adalah hak milik dan diuruskan sepenuhnya oleh': 'Terasetia is owned and fully operated by',
+  'Alamat:': 'Address:',
+  'Hak Cipta Terpelihara.': 'All rights reserved.'
 };
+
+// Text that is identical in both languages (names, numbers, product terms). Everything else needs an englishText entry.
+const sameInBothLanguages = new Set([
+  'Terasetia', 'Free Forever', 'Pro Subscription', 'FAQ', 'Pipeline', 'BM', 'EN', 'MY', 'RM0', 'RM199', '●', '→', '↑', '©', '·',
+  'Official WhatsApp API', 'AI + Human', 'FAQ', 'Lead', 'Booking', 'Order', 'Product', 'Account', 'Legal', 'Privacy', 'Terms',
+  'AI Flow Generator', 'AI Automation', 'Sequences', 'TeraChat', 'Pricing', 'Automation Flows', 'Automated Sequences', 'Sub-chatbots',
+  'Unified Inbox', 'WhatsApp CRM', 'Sales Pipeline', 'Analytics', 'API & Webhooks', 'Team Access', 'AI Extract Fields', 'COD', 'CHIP', 'OMS',
+  'TeraOrder', 'TeraAI', 'Targeted', 'Scheduled', 'New lead', 'Checkout', 'Timed steps', 'Flows', 'Keywords', 'Intent routing',
+  'Specialist bot', 'Controlled handover', 'Online payment', 'AI handover', 'CRM tags', 'Campaigns', 'Light & dark mode', 'Auto-detect AI',
+  'Official broadcast', 'Setup', '1 user seat', '1 chatbot profile', '5 user seats', '1 WhatsApp Business account', '3 chatbot profiles',
+  '100 contact conversations', '1', '2', '3', '4', '01', '02', '03', 'TERA DIGITAL SOLUTION', '202603143392 (NS0323558-M)',
+  '26-1 JALAN BIDARA 9/2 SAUJANA UTAMA 3, 47000 SUNGAI BULOH, SELANGOR ·', 'support@teradigitalsolution.com', 'WhatsApp +601115657027',
+  'Tera Digital Solution.', 'Unlimited contact conversations', 'lead, booking, order', 'Ecommerce'
+]);
 
 const englishAttributes = {
   'Terasetia halaman utama': 'Terasetia home',
@@ -236,6 +320,8 @@ const englishAttributes = {
   'Owner bisnes mengurus sales melalui telefon sementara team memproses order': 'Business owner managing sales by phone while the team processes orders'
 };
 
+const translatedKeys = new Set(Object.keys(englishText));
+
 const pageCopy = {
   ms: {
     title: 'Terasetia — Sistem Sales WhatsApp Untuk Bisnes Malaysia',
@@ -258,13 +344,20 @@ const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT
 
 while (textWalker.nextNode()) {
   const node = textWalker.currentNode;
-  textTargets.push({ node, original: node.nodeValue, key: node.nodeValue.trim() });
+  const key = node.nodeValue.trim();
+  textTargets.push({ node, original: node.nodeValue, key });
+}
+
+if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+  textTargets.forEach(({ key }) => {
+    if (!translatedKeys.has(key) && !sameInBothLanguages.has(key) && /[a-z]{3}/i.test(key)) console.warn(`[i18n] No English text for: "${key}"`);
+  });
 }
 
 const attributeTargets = [];
 document.querySelectorAll('[alt], [aria-label], [title]').forEach((element) => {
   ['alt', 'aria-label', 'title'].forEach((attribute) => {
-    if (element.hasAttribute(attribute)) {
+    if (element !== menuButton && element.hasAttribute(attribute)) {
       attributeTargets.push({ element, attribute, original: element.getAttribute(attribute) });
     }
   });
@@ -274,9 +367,20 @@ const languageButtons = document.querySelectorAll('[data-language]');
 
 const applyLanguage = (language, updateUrl = true) => {
   const lang = language === 'en' ? 'en' : 'ms';
+  currentLang = lang;
   document.documentElement.lang = lang;
   document.title = pageCopy[lang].title;
-  document.querySelector('meta[name="description"]')?.setAttribute('content', pageCopy[lang].description);
+  const setMeta = (selector, value) => document.querySelector(selector)?.setAttribute('content', value);
+  setMeta('meta[name="description"]', pageCopy[lang].description);
+  setMeta('meta[property="og:title"]', pageCopy[lang].title);
+  setMeta('meta[property="og:description"]', pageCopy[lang].description);
+  setMeta('meta[name="twitter:title"]', pageCopy[lang].title);
+  setMeta('meta[name="twitter:description"]', pageCopy[lang].description);
+  setMeta('meta[property="og:locale"]', lang === 'en' ? 'en_US' : 'ms_MY');
+  setMenuLabel();
+  document.querySelectorAll('[data-wa]').forEach((link) => {
+    link.href = `${link.href.split('?')[0]}?text=${encodeURIComponent(whatsappText[lang])}`;
+  });
 
   textTargets.forEach(({ node, original, key }) => {
     const leading = original.match(/^\s*/)?.[0] || '';
