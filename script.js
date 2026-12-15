@@ -254,7 +254,41 @@ $$('[data-cta]').forEach((cta) => {
   });
 });
 
-// Mobile: first 4 feature cards, rest on demand (or when an anchor targets a hidden one)
+// Product tour: tabs over the large real screenshots. Auto-advances while on screen until the visitor picks a tab.
+const tour = $('#tour');
+if (tour) {
+  const tabs = $$('[role=tab]', tour);
+  const panels = $$('.tour-panel', tour);
+  const select = (i, focus) => {
+    tabs.forEach((t, n) => { const on = n === i; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    panels.forEach((p, n) => p.classList.toggle('on', n === i));
+    if (focus) tabs[i].focus();
+  };
+  const manual = () => tour.classList.remove('run');
+  let auto = !reduceMotion;
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { auto = false; manual(); select(i); });
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); auto = false; manual(); select((i + d + tabs.length) % tabs.length, true); }
+    });
+    t.addEventListener('animationend', (e) => { if (e.animationName === 'tfill' && auto) select((i + 1) % tabs.length); });
+  });
+  tour.addEventListener('pointerdown', () => { auto = false; manual(); });
+  tour.addEventListener('pointerenter', () => { if (finePointer) manual(); });
+  tour.addEventListener('pointerleave', () => { if (auto) tour.classList.add('run'); });
+  if (auto && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es) => es.forEach((e) => tour.classList.toggle('run', auto && e.isIntersecting)), { threshold: 0.35 }).observe(tour);
+  }
+  // footer / nav links to #pipeline open that tab
+  const forHash = (h) => { if (h === '#pipeline') { auto = false; manual(); select(3); } };
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) forHash(a.getAttribute('href')); });
+  forHash(location.hash);
+  // on phones the screenshot pans sideways; make that region keyboard reachable
+  $$('.tour-img', tour).forEach((b) => { if (matchMedia('(max-width:719px)').matches) b.tabIndex = 0; });
+}
+
+// Mobile: first 3 feature cards, rest on demand (or when an anchor targets a hidden one)
 const bento = $('#bento');
 const bentoMore = $('.bento-more');
 const openBento = () => {
@@ -262,7 +296,7 @@ const openBento = () => {
   bento.classList.add('open');
   if (bentoMore) {
     bentoMore.setAttribute('aria-expanded', 'true');
-    const next = bento.children[4]?.querySelector('h3');
+    const next = bento.children[3]?.querySelector('h3');
     if (next) { next.tabIndex = -1; next.focus({ preventScroll: true }); }
     bentoMore.parentElement.hidden = true;
   }
@@ -357,7 +391,7 @@ let enPromise = null;
 let wantLang = 'ms';
 const loadEnglish = () => enPromise ||= new Promise((resolve) => {
   const el = document.createElement('script');
-  el.src = 'lang-en.js?v=bff26d81';
+  el.src = 'lang-en.js?v=6fe93238';
   el.onload = () => { en = window.TERA_EN; warnMissingEnglish(); resolve(en); };
   el.onerror = () => { enPromise = null; el.remove(); resolve(null); };
   document.head.appendChild(el);
