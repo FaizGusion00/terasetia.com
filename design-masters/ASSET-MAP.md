@@ -1,5 +1,7 @@
 # Terasetia Sales Page Asset Map
 
+> These are the PNG masters (not deployed). Web copies are generated into `img/` by `ops/make-images.sh`.
+
 All generated visuals use a consistent emerald, mint, white, charcoal, and restrained amber palette.
 
 | File | Recommended section | Usage |
