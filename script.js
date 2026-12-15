@@ -34,25 +34,94 @@ document.querySelectorAll('a[href^="https://dash.terasetia.com/"]').forEach((lin
   link.href = url.toString();
 });
 
-// ---- Language-aware labels ----
+// ---- Shared helpers ----
+const root = document.documentElement;
+root.classList.add('js');
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 let currentLang = 'ms';
+
 const menuLabels = { ms: { open: 'Buka menu', close: 'Tutup menu' }, en: { open: 'Open menu', close: 'Close menu' } };
 const whatsappText = {
   ms: { default: 'Hai Terasetia, saya nak tahu lebih lanjut.', pricing: 'Hai Terasetia, saya nak tanya tentang pelan Pro RM199.', faq: 'Hai Terasetia, saya ada soalan sebelum sambung nombor WhatsApp.' },
   en: { default: 'Hi Terasetia, I would like to know more.', pricing: 'Hi Terasetia, I have a question about the RM199 Pro plan.', faq: 'Hi Terasetia, I have a question before connecting my WhatsApp number.' }
 };
+// The hero demo is generated here (not in the HTML) so the typed lines can be swapped when the language changes.
+const demoText = {
+  ms: { m0: 'Hai, ada baju kurung size M?', m1: 'Ada! Baju Kurung Sutera size M, RM129. Nak saya sediakan order sekarang?', m2: 'Boleh, COD ya.', title: 'Order #1042 disahkan', line: 'Baju Kurung M × 1 · RM129 · COD', name: 'Aisyah' },
+  en: { m0: 'Hi, do you have the baju kurung in size M?', m1: 'Yes! Silk Baju Kurung size M, RM129. Shall I prepare your order now?', m2: 'Yes please, COD.', title: 'Order #1042 confirmed', line: 'Baju Kurung M × 1 · RM129 · COD', name: 'Aisyah' }
+};
 
-const header = document.querySelector('.site-header');
-const menuButton = document.querySelector('.menu-button');
-const nav = document.querySelector('.main-nav');
-const mobileCta = document.querySelector('.mobile-cta');
-const progress = document.querySelector('.scroll-progress');
-const root = document.documentElement;
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const header = $('.hdr');
+const menuButton = $('.menu-btn');
+const nav = $('.nav');
+const mobileCta = $('.mobile-cta');
+const bar = $('.bar');
 const quietZones = new Set();
-const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
-
+const navLinks = $$('.nav > a[href^="#"]');
 const updateMobileCta = () => mobileCta?.classList.toggle('visible', window.scrollY > 520 && quietZones.size === 0);
+
+// ---- Scroll-linked effects (one rAF-throttled handler) ----
+const story = $('#story');
+const storyPanels = $$('.panel', story || document);
+const storySteps = $$('.step', story || document);
+const storyDots = $$('.dots i', story || document);
+const storyRail = $('.steps', story || document);
+let storyIdx = -1;
+const fills = $$('[data-fill]').map((el) => ({ el, node: el.firstChild, words: [], last: -1 }));
+const parallax = reduceMotion ? [] : $$('.photo img, .tc-shot img').map((img) => ({ img, box: img.closest('.photo, .tc-shot') }));
+
+const buildFill = () => {
+  if (reduceMotion) return;
+  fills.forEach((f) => {
+    const text = f.node.nodeValue.trim();
+    f.el.replaceChildren(...text.split(/\s+/).flatMap((w, i, all) => {
+      const s = document.createElement('span');
+      s.className = 'w'; s.textContent = w;
+      return i < all.length - 1 ? [s, document.createTextNode(' ')] : [s];
+    }));
+    f.words = $$('.w', f.el); f.last = -1;
+  });
+  updateFill();
+};
+function updateFill() {
+  const vh = window.innerHeight;
+  fills.forEach((f) => {
+    if (!f.words.length) return;
+    const r = f.el.getBoundingClientRect();
+    const p = clamp((vh * 0.86 - r.top) / (vh * 0.45 + r.height * 0.7), 0, 1);
+    if (Math.abs(p - f.last) < 0.003) return;
+    f.last = p;
+    const n = f.words.length;
+    f.words.forEach((w, i) => { w.style.opacity = (0.16 + 0.84 * clamp(p * (n + 2) - i, 0, 1)).toFixed(2); });
+  });
+}
+function updateStory() {
+  if (!story) return;
+  const r = story.getBoundingClientRect();
+  const vh = window.innerHeight;
+  if (r.bottom < -100 || r.top > vh + 100) return;
+  const p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+  const idx = Math.min(storySteps.length - 1, Math.floor(p * storySteps.length));
+  storyRail?.style.setProperty('--sp', p.toFixed(3));
+  if (idx === storyIdx) return;
+  storyIdx = idx;
+  storySteps.forEach((s, i) => s.classList.toggle('on', i === idx));
+  storyPanels.forEach((s, i) => s.classList.toggle('on', i === idx));
+  storyDots.forEach((s, i) => s.classList.toggle('on', i === idx));
+}
+function updateParallax() {
+  const vh = window.innerHeight;
+  parallax.forEach(({ img, box }) => {
+    const r = box.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    const off = (r.top + r.height / 2 - vh / 2) / vh;
+    img.style.setProperty('--py', `${clamp(-off * 0.09 * r.height, -0.045 * r.height, 0.045 * r.height).toFixed(1)}px`);
+  });
+}
 
 let ticking = false;
 const onScroll = () => {
@@ -62,112 +131,119 @@ const onScroll = () => {
     const y = window.scrollY;
     const max = root.scrollHeight - window.innerHeight;
     header?.classList.toggle('scrolled', y > 24);
-    progress?.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : '0');
+    bar?.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : '0');
     if (y < 300) navLinks.forEach((link) => link.removeAttribute('aria-current'));
     updateMobileCta();
+    updateStory();
+    updateFill();
+    updateParallax();
     ticking = false;
   });
 };
 window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+window.addEventListener('resize', onScroll);
 
-document.querySelectorAll('[data-stagger]').forEach((group) => {
-  [...group.children].filter((el) => el.classList.contains('reveal')).forEach((el, i) => {
-    el.style.setProperty('--d', `${(i % 4) * 90}ms`);
-  });
-});
-
+// ---- Reveal, section spy, quiet zones, marquee/timeline observers ----
 if ('IntersectionObserver' in window) {
-  const zoneObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) quietZones.add(entry.target);
-      else quietZones.delete(entry.target);
-    });
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+  $$('.reveal').forEach((el) => reveal.observe(el));
+
+  const zones = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) quietZones.add(e.target); else quietZones.delete(e.target); });
     updateMobileCta();
   }, { threshold: 0.12 });
-  document.querySelectorAll('[data-hide-cta]').forEach((zone) => zoneObserver.observe(zone));
+  $$('[data-hide-cta]').forEach((z) => zones.observe(z));
 
   const spy = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting || window.scrollY < 300) return;
-      navLinks.forEach((link) => {
-        if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
+    entries.forEach((e) => {
+      if (!e.isIntersecting || window.scrollY < 300) return;
+      navLinks.forEach((l) => (l.getAttribute('href') === `#${e.target.id}` ? l.setAttribute('aria-current', 'location') : l.removeAttribute('aria-current')));
     });
   }, { rootMargin: '-30% 0px -60% 0px' });
-  navLinks.forEach((link) => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (target) spy.observe(target);
-  });
+  navLinks.forEach((l) => { const t = $(l.getAttribute('href')); if (t) spy.observe(t); });
 
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
+  const pauser = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('paused', !e.isIntersecting));
+  });
+  $$('.marquee, .giant-row').forEach((m) => pauser.observe(m));
+
+  const tl = $('#timeline');
+  if (tl) new IntersectionObserver((entries, o) => { if (entries[0].isIntersecting) { tl.classList.add('in'); o.disconnect(); } }, { threshold: 0.35 }).observe(tl);
+
+  // Animated number counters (final value stays in the markup for no-JS / reduced motion)
+  const counters = $$('[data-count]');
+  if (!reduceMotion) {
+    counters.forEach((el) => { el.style.minWidth = `${el.textContent.length}ch`; el.dataset.final = el.textContent; el.textContent = '0'; });
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        co.unobserve(e.target);
+        const el = e.target, end = Number(el.dataset.final), t0 = performance.now(), dur = 1500;
+        const step = (now) => {
+          const k = clamp((now - t0) / dur, 0, 1);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 4))));
+          if (k < 1) requestAnimationFrame(step); else el.textContent = el.dataset.final;
+        };
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach((el) => co.observe(el));
+  }
+} else {
+  $$('.reveal').forEach((el) => el.classList.add('in'));
+}
+
+// ---- Pointer micro-interactions: card tilt + spotlight, magnetic buttons ----
+if (finePointer && !reduceMotion) {
+  $$('.card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const b = card.getBoundingClientRect();
+      const x = e.clientX - b.left, y = e.clientY - b.top;
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+      card.style.transform = `perspective(1000px) rotateX(${((0.5 - y / b.height) * 3.2).toFixed(2)}deg) rotateY(${((x / b.width - 0.5) * 3.2).toFixed(2)}deg)`;
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
-
-  root.classList.add('reveal-ready');
-  const pending = new Set();
-  document.querySelectorAll('.reveal').forEach((el) => {
-    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
-    else { pending.add(el); revealObserver.observe(el); }
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
   });
-  let settle;
-  window.addEventListener('scroll', () => {
-    clearTimeout(settle);
-    settle = setTimeout(() => pending.forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('visible'); revealObserver.unobserve(el); pending.delete(el); }
-    }), 140);
-  }, { passive: true });
-}
-
-const tilt = document.querySelector('.tilt');
-if (tilt && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const stage = tilt.parentElement;
-  stage.addEventListener('pointermove', (event) => {
-    const box = stage.getBoundingClientRect();
-    tilt.style.setProperty('--ry', `${(((event.clientX - box.left) / box.width) - 0.5) * 5}deg`);
-    tilt.style.setProperty('--rx', `${-(((event.clientY - box.top) / box.height) - 0.5) * 4}deg`);
-  });
-  stage.addEventListener('pointerleave', () => {
-    tilt.style.setProperty('--rx', '0deg');
-    tilt.style.setProperty('--ry', '0deg');
+  $$('.magnetic').forEach((btn) => {
+    const zone = btn.parentElement;
+    zone.addEventListener('pointermove', (e) => {
+      const b = btn.getBoundingClientRect();
+      const dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2);
+      if (Math.hypot(dx, dy) > 140) return reset();
+      btn.style.setProperty('--tx', `${clamp(dx * 0.18, -9, 9).toFixed(1)}px`);
+      btn.style.setProperty('--ty', `${clamp(dy * 0.28, -7, 7).toFixed(1)}px`);
+    });
+    const reset = () => { btn.style.setProperty('--tx', '0px'); btn.style.setProperty('--ty', '0px'); };
+    zone.addEventListener('pointerleave', reset);
   });
 }
 
-const setMenuLabel = () => {
-  menuButton?.setAttribute('aria-label', menuLabels[currentLang][nav?.classList.contains('open') ? 'close' : 'open']);
-};
-
+// ---- Mobile menu ----
+const setMenuLabel = () => menuButton?.setAttribute('aria-label', menuLabels[currentLang][nav?.classList.contains('open') ? 'close' : 'open']);
 const setMenu = (open) => {
   if (!nav) return;
   nav.classList.toggle('open', open);
   root.classList.toggle('menu-open', open);
   menuButton?.setAttribute('aria-expanded', String(open));
-  document.querySelectorAll('main, .site-footer, .announcement, .mobile-cta').forEach((el) => { el.inert = open; });
+  $$('main, .site-footer, .mobile-cta').forEach((el) => { el.inert = open; });
   setMenuLabel();
   if (open) nav.querySelector('a')?.focus();
 };
 const closeMenu = () => setMenu(false);
-
 menuButton?.addEventListener('click', () => setMenu(!nav?.classList.contains('open')));
 nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && nav?.classList.contains('open')) {
-    closeMenu();
-    menuButton?.focus();
-  }
+  if (event.key === 'Escape' && nav?.classList.contains('open')) { closeMenu(); menuButton?.focus(); }
 });
 window.matchMedia('(min-width: 1000px)').addEventListener('change', (event) => { if (event.matches) closeMenu(); });
 
-const year = document.getElementById('year');
+const year = $('#year');
 if (year) year.textContent = new Date().getFullYear();
 
-document.querySelectorAll('[data-cta]').forEach((cta) => {
+$$('[data-cta]').forEach((cta) => {
   cta.addEventListener('click', () => {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'cta_click', cta_location: cta.dataset.cta });
@@ -176,9 +252,9 @@ document.querySelectorAll('[data-cta]').forEach((cta) => {
   });
 });
 
-// Mobile: show first 4 feature cards, reveal the rest on demand (or when an anchor targets a hidden one).
-const bento = document.querySelector('.bento');
-const bentoMore = document.querySelector('.bento-more');
+// Mobile: first 4 feature cards, rest on demand (or when an anchor targets a hidden one)
+const bento = $('#bento');
+const bentoMore = $('.bento-more');
 const openBento = () => {
   if (!bento || bento.classList.contains('open')) return;
   bento.classList.add('open');
@@ -197,42 +273,108 @@ if (bento && bentoMore) {
   openForHash();
 }
 
-let en = null; // English dictionary lives in lang-en.js and is fetched only when English is requested
+// ---- Hero demo: a looping, typed WhatsApp conversation → order → toast → pipeline card to Won ----
+const demo = (() => {
+  const el = $('#demo');
+  if (!el) return null;
+  const msgs = [0, 1, 2, 3].map((i) => $(`[data-m="${i}"]`, el));
+  const typing = $$('[data-typing]', el);
+  const toast = $('.toast', el), pc = $('.pcard', el), won = $('.col-won', el);
+  const phoneBoard = $$('.phone, .board', el);
+  const count = { lead: $('[data-count-lead]', el), q: $('[data-count-q]', el), won: $('[data-count-won]', el) };
+  let timers = [], lang = 'ms', running = false;
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const setCounts = (l, q, w) => { count.lead.textContent = l; count.q.textContent = q; count.won.textContent = w; };
+  const setText = (m, full, n) => { m.querySelector('.t').textContent = full.slice(0, n); m.querySelector('.r').textContent = full.slice(n); };
+  const pop = (m) => { m.classList.add('vis'); requestAnimationFrame(() => requestAnimationFrame(() => m.classList.add('show'))); };
+  const type = (i, key, ms) => {
+    const full = demoText[lang][key];
+    setText(msgs[i], full, 0); pop(msgs[i]);
+    const t0 = performance.now();
+    const id = setInterval(() => {
+      const n = Math.ceil(full.length * clamp((performance.now() - t0) / ms, 0, 1));
+      setText(msgs[i], full, n);
+      if (n >= full.length) clearInterval(id);
+    }, 32);
+    timers.push(id);
+  };
+  const fillTexts = () => {
+    const d = demoText[lang];
+    $('[data-o="title"]', el).textContent = d.title;
+    $('[data-o="line"]', el).textContent = d.line;
+    $('[data-pc="name"]', el).textContent = d.name;
+    $('[data-pc="phone"]', el).textContent = 'RM129';
+    $('.pav', el).textContent = d.name[0];
+  };
+  const clear = () => {
+    timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = [];
+    msgs.forEach((m) => m.classList.remove('vis', 'show'));
+    typing.forEach((t) => t.classList.remove('on'));
+    toast.classList.remove('show'); pc.classList.remove('show', 'won'); pc.style.setProperty('--c', 0);
+    won.classList.remove('hit'); setCounts(0, 0, 0); el.classList.remove('rs');
+    fillTexts();
+  };
+  const finalState = () => {
+    clear();
+    [['m0', 0], ['m1', 1], ['m2', 2]].forEach(([k, i]) => { setText(msgs[i], demoText[lang][k], 99); msgs[i].classList.add('vis', 'show'); });
+    msgs[3].classList.add('vis', 'show'); toast.classList.add('show');
+    pc.style.setProperty('--c', 2); pc.classList.add('show', 'won'); won.classList.add('hit'); setCounts(0, 0, 1);
+  };
+  const play = () => {
+    clear();
+    at(500, () => type(0, 'm0', 1300));
+    at(2100, () => { pc.classList.add('show'); setCounts(1, 0, 0); });
+    at(2400, () => typing[0].classList.add('on'));
+    at(3500, () => { typing[0].classList.remove('on'); type(1, 'm1', 1700); });
+    at(6100, () => type(2, 'm2', 700));
+    at(6500, () => { pc.style.setProperty('--c', 1); setCounts(0, 1, 0); });
+    at(7100, () => typing[1].classList.add('on'));
+    at(8000, () => { typing[1].classList.remove('on'); pop(msgs[3]); });
+    at(8500, () => toast.classList.add('show'));
+    at(9600, () => { pc.style.setProperty('--c', 2); pc.classList.add('won'); setCounts(0, 0, 1); won.classList.add('hit'); });
+    at(14000, () => el.classList.add('rs'));
+    at(14700, play);
+  };
+  const start = () => { if (running) return; running = true; reduceMotion ? finalState() : play(); };
+  const stop = () => { running = false; clear(); };
+  if (reduceMotion) { fillTexts(); finalState(); }
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    new IntersectionObserver((entries) => entries.forEach((e) => (e.isIntersecting ? start() : stop())), { threshold: 0.25 }).observe(el);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  } else { start(); }
+  return { setLang(l) { lang = l; if (reduceMotion) finalState(); else if (running) play(); else fillTexts(); } };
+})();
+
+// ---- Language (BM default; English dictionary lazy-loaded from lang-en.js) ----
+let en = null;
 let enPromise = null;
 let wantLang = 'ms';
 const loadEnglish = () => enPromise ||= new Promise((resolve) => {
   const el = document.createElement('script');
-  el.src = 'lang-en.js?v=2ae503a7';
+  el.src = 'lang-en.js?v=faf365c9';
   el.onload = () => { en = window.TERA_EN; warnMissingEnglish(); resolve(en); };
   el.onerror = () => { enPromise = null; el.remove(); resolve(null); };
   document.head.appendChild(el);
 });
 
 const pageCopy = {
-  ms: {
-    title: 'Terasetia — Sistem Sales WhatsApp Untuk Bisnes Malaysia',
-    description: 'Terasetia mengautomasi pertanyaan, lead, booking, follow-up, pembayaran dan order melalui WhatsApp rasmi untuk pelbagai jenis bisnes Malaysia.'
-  },
-  en: {
-    title: 'Terasetia — WhatsApp Sales System for Malaysian Businesses',
-    description: 'Terasetia automates enquiries, leads, bookings, follow-ups, payments and orders through official WhatsApp for Malaysian businesses.'
-  }
+  ms: { title: 'Terasetia — Sistem Sales WhatsApp Untuk Bisnes Malaysia', description: 'Terasetia mengautomasi pertanyaan, lead, booking, follow-up, pembayaran dan order melalui WhatsApp rasmi untuk pelbagai jenis bisnes Malaysia.' },
+  en: { title: 'Terasetia — WhatsApp Sales System for Malaysian Businesses', description: 'Terasetia automates enquiries, leads, bookings, follow-ups, payments and orders through official WhatsApp for Malaysian businesses.' }
 };
 
 const textTargets = [];
 const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
   acceptNode(node) {
     if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-    if (node.parentElement?.closest('script, style')) return NodeFilter.FILTER_REJECT;
+    if (node.parentElement?.closest('script, style, [data-i18n-skip]')) return NodeFilter.FILTER_REJECT;
     return NodeFilter.FILTER_ACCEPT;
   }
 });
-
 while (textWalker.nextNode()) {
   const node = textWalker.currentNode;
-  const key = node.nodeValue.trim();
-  textTargets.push({ node, original: node.nodeValue, key });
+  textTargets.push({ node, original: node.nodeValue, key: node.nodeValue.trim() });
 }
+buildFill(); // after targets are captured: the fill nodes stay in textTargets (detached) and keep receiving translations
 
 const warnMissingEnglish = () => {
   if (!['localhost', '127.0.0.1'].includes(window.location.hostname)) return;
@@ -242,16 +384,13 @@ const warnMissingEnglish = () => {
 };
 
 const attributeTargets = [];
-document.querySelectorAll('[alt], [aria-label], [title]').forEach((element) => {
+$$('[alt], [aria-label], [title]').forEach((element) => {
   ['alt', 'aria-label', 'title'].forEach((attribute) => {
-    if (element !== menuButton && element.hasAttribute(attribute)) {
-      attributeTargets.push({ element, attribute, original: element.getAttribute(attribute) });
-    }
+    if (element !== menuButton && element.hasAttribute(attribute)) attributeTargets.push({ element, attribute, original: element.getAttribute(attribute) });
   });
 });
 
-const languageButtons = document.querySelectorAll('[data-language]');
-
+const languageButtons = $$('[data-language]');
 const applyLanguage = (language, updateUrl = true) => {
   const lang = language === 'en' ? 'en' : 'ms';
   wantLang = lang;
@@ -259,7 +398,7 @@ const applyLanguage = (language, updateUrl = true) => {
   currentLang = lang;
   document.documentElement.lang = lang;
   document.title = pageCopy[lang].title;
-  const setMeta = (selector, value) => document.querySelector(selector)?.setAttribute('content', value);
+  const setMeta = (selector, value) => $(selector)?.setAttribute('content', value);
   setMeta('meta[name="description"]', pageCopy[lang].description);
   setMeta('meta[property="og:title"]', pageCopy[lang].title);
   setMeta('meta[property="og:description"]', pageCopy[lang].description);
@@ -267,24 +406,20 @@ const applyLanguage = (language, updateUrl = true) => {
   setMeta('meta[name="twitter:description"]', pageCopy[lang].description);
   setMeta('meta[property="og:locale"]', lang === 'en' ? 'en_US' : 'ms_MY');
   setMenuLabel();
-  document.querySelectorAll('[data-wa]').forEach((link) => {
+  $$('[data-wa]').forEach((link) => {
     link.href = `${link.href.split('?')[0]}?text=${encodeURIComponent(whatsappText[lang][link.dataset.wa] || whatsappText[lang].default)}`;
   });
-
   textTargets.forEach(({ node, original, key }) => {
     const leading = original.match(/^\s*/)?.[0] || '';
     const trailing = original.match(/\s*$/)?.[0] || '';
     node.nodeValue = `${leading}${lang === 'en' ? (en.text[key] || key) : key}${trailing}`;
   });
-
   attributeTargets.forEach(({ element, attribute, original }) => {
     element.setAttribute(attribute, lang === 'en' ? (en.attrs[original] || original) : original);
   });
-
-  languageButtons.forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.language === lang));
-  });
-
+  languageButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.language === lang)));
+  buildFill();
+  demo?.setLang(lang);
   try { localStorage.setItem('terasetia-language', lang); } catch (_) {}
   if (updateUrl) {
     const url = new URL(window.location.href);
@@ -292,12 +427,10 @@ const applyLanguage = (language, updateUrl = true) => {
     history.replaceState({}, '', url);
   }
 };
-
-languageButtons.forEach((button) => {
-  button.addEventListener('click', () => applyLanguage(button.dataset.language));
-});
+languageButtons.forEach((button) => button.addEventListener('click', () => applyLanguage(button.dataset.language)));
 
 const urlLanguage = new URLSearchParams(window.location.search).get('lang');
 let savedLanguage = 'ms';
 try { savedLanguage = localStorage.getItem('terasetia-language') || 'ms'; } catch (_) {}
 applyLanguage(urlLanguage || savedLanguage, Boolean(urlLanguage));
+onScroll();
