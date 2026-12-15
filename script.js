@@ -92,7 +92,8 @@ function updateFill() {
   fills.forEach((f) => {
     if (!f.words.length) return;
     const r = f.el.getBoundingClientRect();
-    const p = clamp((vh * 0.86 - r.top) / (vh * 0.45 + r.height * 0.7), 0, 1);
+    // Words are dimmed only while the heading is on screen; off screen it stays at full contrast.
+    const p = r.top < vh && r.bottom > 0 ? clamp((vh * 0.86 - r.top) / (vh * 0.45 + r.height * 0.7), 0, 1) : 1;
     if (Math.abs(p - f.last) < 0.003) return;
     f.last = p;
     const n = f.words.length;
