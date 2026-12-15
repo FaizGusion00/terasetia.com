@@ -204,9 +204,10 @@ if (finePointer && !reduceMotion) {
       const x = e.clientX - b.left, y = e.clientY - b.top;
       card.style.setProperty('--mx', `${x}px`);
       card.style.setProperty('--my', `${y}px`);
-      card.style.transform = `perspective(1000px) rotateX(${((0.5 - y / b.height) * 3.2).toFixed(2)}deg) rotateY(${((x / b.width - 0.5) * 3.2).toFixed(2)}deg)`;
+      card.style.setProperty('--rx', `${((0.5 - y / b.height) * 5).toFixed(2)}deg`); // only the screenshot tilts, so the copy stays crisp
+      card.style.setProperty('--ry', `${((x / b.width - 0.5) * 6).toFixed(2)}deg`);
     });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
   });
   $$('.magnetic').forEach((btn) => {
     const zone = btn.parentElement;
