@@ -517,7 +517,8 @@ details[open] p{animation:dopen .45s var(--ease)}
 .footer-legal{margin-top:42px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);font-size:.82rem;color:#7f9a8e;line-height:1.7}
 .footer-legal strong{color:#cfe3da;white-space:nowrap}
 .footer-legal address{font-style:normal;margin-top:8px}
-.footer-legal a{text-decoration:underline;text-underline-offset:3px}
+.footer-legal a{text-decoration:underline;text-underline-offset:3px;position:relative}
+.footer-legal address a::after{content:"";position:absolute;inset:-14px 0}
 .legal-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
 .legal-row a{display:inline-flex;align-items:center;min-height:44px}
 @media(min-width:800px){.footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}.f-brand{grid-column:auto}}
