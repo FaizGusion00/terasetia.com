@@ -106,7 +106,7 @@ const englishText = {
   'Pindah contact': 'Move contacts',
   'Lihat semua fungsi': 'See all features',
   'Juga termasuk': 'Also included',
-  'Bukan untuk satu jenis bisnes sahaja': 'Built for more than one type of business',
+  'Untuk pelbagai jenis bisnes': 'For many kinds of business',
   'Jika customer menghubungi anda melalui WhatsApp, Terasetia boleh membantu.': 'If customers contact you on WhatsApp, Terasetia can help.',
   'Klinik & kecantikan': 'Clinics & beauty',
   'Property & automotive': 'Property & automotive',

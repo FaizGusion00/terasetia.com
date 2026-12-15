@@ -357,7 +357,7 @@ let enPromise = null;
 let wantLang = 'ms';
 const loadEnglish = () => enPromise ||= new Promise((resolve) => {
   const el = document.createElement('script');
-  el.src = 'lang-en.js?v=7bea5855';
+  el.src = 'lang-en.js?v=baff5072';
   el.onload = () => { en = window.TERA_EN; warnMissingEnglish(); resolve(en); };
   el.onerror = () => { enPromise = null; el.remove(); resolve(null); };
   document.head.appendChild(el);
