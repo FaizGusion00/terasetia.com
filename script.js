@@ -148,7 +148,9 @@ const setMenu = (open) => {
   nav.classList.toggle('open', open);
   root.classList.toggle('menu-open', open);
   menuButton?.setAttribute('aria-expanded', String(open));
+  document.querySelectorAll('main, .site-footer, .announcement, .mobile-cta').forEach((el) => { el.inert = open; });
   setMenuLabel();
+  if (open) nav.querySelector('a')?.focus();
 };
 const closeMenu = () => setMenu(false);
 
@@ -180,22 +182,29 @@ const bentoMore = document.querySelector('.bento-more');
 const openBento = () => {
   if (!bento || bento.classList.contains('open')) return;
   bento.classList.add('open');
-  if (bentoMore) { bentoMore.setAttribute('aria-expanded', 'true'); bentoMore.parentElement.hidden = true; }
+  if (bentoMore) {
+    bentoMore.setAttribute('aria-expanded', 'true');
+    const next = bento.children[4]?.querySelector('h3');
+    if (next) { next.tabIndex = -1; next.focus({ preventScroll: true }); }
+    bentoMore.parentElement.hidden = true;
+  }
 };
 if (bento && bentoMore) {
   bentoMore.addEventListener('click', openBento);
-  const openForHash = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && bento.contains(t)) openBento(); };
+  const openForHash = () => { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (t && bento.contains(t)) { openBento(); t.scrollIntoView(); } };
   window.addEventListener('hashchange', openForHash);
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t && bento.contains(t)) openBento(); } });
   openForHash();
 }
 
 let en = null; // English dictionary lives in lang-en.js and is fetched only when English is requested
-const loadEnglish = () => en ? Promise.resolve(en) : new Promise((resolve) => {
+let enPromise = null;
+let wantLang = 'ms';
+const loadEnglish = () => enPromise ||= new Promise((resolve) => {
   const el = document.createElement('script');
-  el.src = 'lang-en.js?v=f640d588';
+  el.src = 'lang-en.js?v=4b76fa1d';
   el.onload = () => { en = window.TERA_EN; warnMissingEnglish(); resolve(en); };
-  el.onerror = () => resolve(null);
+  el.onerror = () => { enPromise = null; el.remove(); resolve(null); };
   document.head.appendChild(el);
 });
 
@@ -245,7 +254,8 @@ const languageButtons = document.querySelectorAll('[data-language]');
 
 const applyLanguage = (language, updateUrl = true) => {
   const lang = language === 'en' ? 'en' : 'ms';
-  if (lang === 'en' && !en) { loadEnglish().then((d) => { if (d) applyLanguage(language, updateUrl); }); return; }
+  wantLang = lang;
+  if (lang === 'en' && !en) { loadEnglish().then((d) => { if (d && wantLang === 'en') applyLanguage('en', updateUrl); }); return; }
   currentLang = lang;
   document.documentElement.lang = lang;
   document.title = pageCopy[lang].title;

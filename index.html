@@ -26,8 +26,8 @@
   <meta name="twitter:description" content="Terasetia mengautomasi pertanyaan, lead, booking, follow-up, pembayaran dan order melalui WhatsApp rasmi untuk pelbagai jenis bisnes Malaysia.">
   <meta name="twitter:image" content="https://terasetia.com/img/og-image.jpg">
   <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif" imagesrcset="img/15-ai-flow-generator-polished-640.avif 640w, img/15-ai-flow-generator-polished-1024.avif 1024w, img/15-ai-flow-generator-polished-1672.avif 1672w" imagesizes="(min-width:1000px) 640px, 92vw" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=2a8258f3">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="img/15-ai-flow-generator-polished-640.avif 640w, img/15-ai-flow-generator-polished-1024.avif 1024w, img/15-ai-flow-generator-polished-1280.avif 1280w, img/15-ai-flow-generator-polished-1672.avif 1672w" imagesizes="(min-width:1000px) 640px, 100vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=6d2491fe">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -143,6 +143,14 @@
         },
         {
           "@type": "Question",
+          "name": "Ada caj lain selain langganan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Penggunaan Meta/WhatsApp, broadcast wallet, AI tokens dan add-ons boleh mempunyai caj berasingan. Kos sebenar bergantung pada penggunaan dan kategori mesej."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Adakah saya perlu tahu coding?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -179,14 +187,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Ya. TeraChat untuk Android membolehkan team melihat inbox, filter conversation, melihat CRM tags dan mengambil alih chat daripada AI."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Ada caj lain selain langganan?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Penggunaan Meta/WhatsApp, broadcast wallet, AI tokens dan add-ons boleh mempunyai caj berasingan. Kos sebenar bergantung pada penggunaan dan kategori mesej."
           }
         }
       ]
@@ -369,7 +369,7 @@
           <div class="shot"><picture><source type="image/avif" srcset="img/15-ai-flow-generator-polished-640.avif 640w, img/15-ai-flow-generator-polished-1024.avif 1024w, img/15-ai-flow-generator-polished-1280.avif 1280w, img/15-ai-flow-generator-polished-1672.avif 1672w" sizes="(min-width:1000px) 640px, 100vw"><source type="image/webp" srcset="img/15-ai-flow-generator-polished-640.webp 640w, img/15-ai-flow-generator-polished-1024.webp 1024w, img/15-ai-flow-generator-polished-1280.webp 1280w, img/15-ai-flow-generator-polished-1672.webp 1672w" sizes="(min-width:1000px) 640px, 100vw"><img src="img/15-ai-flow-generator-polished-1024.png" alt="AI Flow Generator sebenar dalam Terasetia" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
         </article>
         <article class="bento-card s5 reveal">
-          <div><span class="tag">Flow automation</span><h3>Nampak semua flow. Hidupkan bila bersedia.</h3><p>Lihat status, bilangan run dan CTR setiap automation dalam satu senarai.</p></div>
+          <div><span class="tag">Flow automation</span><h3>Nampak semua flow. Hidupkan bila bersedia.</h3><p>Lihat status dan bilangan run setiap automation dalam satu senarai.</p></div>
           <div class="shot"><picture><source type="image/avif" srcset="img/17-automation-flows-polished-640.avif 640w, img/17-automation-flows-polished-1024.avif 1024w, img/17-automation-flows-polished-1280.avif 1280w, img/17-automation-flows-polished-1672.avif 1672w" sizes="(min-width:1000px) 640px, 100vw"><source type="image/webp" srcset="img/17-automation-flows-polished-640.webp 640w, img/17-automation-flows-polished-1024.webp 1024w, img/17-automation-flows-polished-1280.webp 1280w, img/17-automation-flows-polished-1672.webp 1672w" sizes="(min-width:1000px) 640px, 100vw"><img src="img/17-automation-flows-polished-1024.png" alt="Senarai automation flows sebenar dalam Terasetia" width="1672" height="941" loading="lazy" decoding="async"></picture></div>
         </article>
         <article class="bento-card s5 reveal">
@@ -426,10 +426,10 @@
           <h2>Daripada idea kepada automation dalam empat langkah.</h2>
         </div>
         <ol class="stepper" data-stagger>
-          <li class="reveal"><span class="num">1</span><strong>Sambung WhatsApp</strong><p>Guna nombor WhatsApp Business anda.</p></li>
+          <li class="reveal"><span class="num">1</span><strong>Sambung WhatsApp</strong><p>Nombor baharu, atau nombor sedia ada yang layak.</p></li>
           <li class="reveal"><span class="num">2</span><strong>Masukkan konteks</strong><p>Terangkan bisnes, harga dan soalan lazim.</p></li>
           <li class="reveal"><span class="num">3</span><strong>Generate dengan AI</strong><p>AI draf flow; anda boleh edit.</p></li>
-          <li class="reveal"><span class="num">4</span><strong>Uji & aktifkan</strong><p>Cuba dalam sandbox, kemudian live.</p></li>
+          <li class="reveal"><span class="num">4</span><strong>Uji & aktifkan</strong><p>Uji flow anda, kemudian aktifkan.</p></li>
         </ol>
       </div>
     </section>
@@ -473,7 +473,7 @@
             </ul>
           </article>
         </div>
-        <div class="wa-row"><a class="wa-link" href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20nak%20tahu%20lebih%20lanjut." data-wa="pricing" data-cta="wa-pricing" target="_blank" rel="noopener"><svg class="i wa-icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Tanya kami di WhatsApp</span></a></div>
+        <div class="wa-row"><a class="wa-link" href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20nak%20tanya%20tentang%20pelan%20Pro%20RM199." data-wa="pricing" data-cta="wa-pricing" target="_blank" rel="noopener"><svg class="i wa-icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Tanya kami di WhatsApp</span></a></div>
         <div class="fee-block reveal">
           <h3>Kos yang telus</h3>
           <div class="fee-grid">
@@ -493,7 +493,7 @@
           <h2>Sebelum anda sambungkan WhatsApp.</h2>
           <p>Masih ada soalan? Mulakan Free Forever dan terokai dashboard dahulu.</p>
           <a class="text-link" href="https://dash.terasetia.com/register" data-cta="faq-signup">Buka akaun percuma <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a><br>
-          <a class="wa-link" href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20nak%20tahu%20lebih%20lanjut." data-wa="faq" data-cta="wa-faq" target="_blank" rel="noopener"><svg class="i wa-icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Tanya kami di WhatsApp</span></a>
+          <a class="wa-link" href="https://wa.me/601115657027?text=Hai%20Terasetia%2C%20saya%20ada%20soalan%20sebelum%20sambung%20nombor%20WhatsApp." data-wa="faq" data-cta="wa-faq" target="_blank" rel="noopener"><svg class="i wa-icon" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span>Tanya kami di WhatsApp</span></a>
         </div>
         <div class="faq-list reveal">
           <details name="faq" open><summary>Adakah Terasetia menggunakan WhatsApp rasmi?</summary><p>Ya. Terasetia dibina untuk laluan WhatsApp Business API dengan approved templates, quality monitoring dan messaging limits daripada Meta.</p></details>
@@ -551,6 +551,6 @@
     <a class="button" href="https://dash.terasetia.com/register" data-cta="mobile-sticky">Mula percuma <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
   </div>
 
-  <script src="script.js?v=bdaed00f"></script>
+  <script src="script.js?v=c059c139"></script>
 </body>
 </html>

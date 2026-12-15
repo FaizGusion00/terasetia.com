@@ -30,7 +30,7 @@ ul,ol{padding:0;list-style:none}
 .container{width:var(--container);margin-inline:auto}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-:focus-visible{outline:3px solid var(--g400);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid var(--g700);outline-offset:3px;border-radius:8px}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:300;background:var(--g950);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700}
 .skip-link:focus{top:12px}
 
@@ -53,7 +53,8 @@ h1 em,h2 em{font-style:normal;background:linear-gradient(100deg,#075c47 10%,#088
 .button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .button:active{transform:translateY(0) scale(.985);filter:none}
 .button .i{transition:transform .25s var(--ease)}
-.button:hover .i-arrow{transform:translateX(3px)}
+.button .i:last-child{transition:transform .25s var(--ease)}
+.button:hover .i:last-child{transform:translateX(3px)}
 .button-sm{min-height:42px;padding:0 18px;border-radius:12px;font-size:.9rem}
 .button-lg{min-height:56px;padding:0 30px;border-radius:16px;font-size:1.0625rem}
 .button-ghost{background:#fff;color:var(--g800);border-color:var(--line-strong);box-shadow:none}
@@ -378,3 +379,5 @@ h1 em,h2 em{font-style:normal;background:linear-gradient(100deg,#075c47 10%,#088
 @media(max-width:420px){.eyebrow{font-size:.6875rem;letter-spacing:.05em}}
 .fee-grid a{color:var(--g800);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:900px){.bento-card.s5:nth-last-child(2),.bento-card.s7:last-child{grid-column:span 6}}
+
+.section-dark :focus-visible,.terachat-section :focus-visible,.final-cta :focus-visible,.site-footer :focus-visible,.price-card.popular :focus-visible{outline-color:var(--g300)}

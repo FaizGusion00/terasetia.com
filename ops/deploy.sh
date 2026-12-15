@@ -17,6 +17,8 @@ if [ "${1:-}" = "--go" ]; then
   page=$(curl -fsS https://terasetia.com/)
   echo "$page" | grep -q 'RM199' && echo "price RM199: ok" || { echo "price missing"; exit 1; }
   echo "$page" | grep -q 'dash.terasetia.com/register' && echo "signup CTA: ok" || { echo "CTA missing"; exit 1; }
+  curl -fsSI https://terasetia.com/lang-en.js | grep -iE '^(HTTP|content-type)'
+  curl -fsSI https://terasetia.com/fonts/plus-jakarta-sans-latin.woff2 | grep -iE '^(HTTP|content-type)'
   curl -fsSI https://terasetia.com/robots.txt | head -1
   curl -fsSI https://terasetia.com/sitemap.xml | head -1
   [ "$(curl -s -o /dev/null -w '%{http_code}' https://terasetia.com/ops/nginx/terasetia.com.conf)" = "404" ] && echo "ops/ not public: ok"
