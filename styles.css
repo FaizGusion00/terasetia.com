@@ -195,7 +195,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .pcard.c2{--c:2}
 .pav{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#c9f2e0;color:var(--g700);font-size:.68rem;font-weight:800}
 .pcard b{display:block;font-size:.7rem;line-height:1.15}
-.pcard small{display:block;font-size:.56rem;color:var(--muted);line-height:1.2;white-space:nowrap}
+.pcard small{display:block;font-size:.6rem;font-weight:600;color:#2f4139;line-height:1.2;white-space:nowrap}
 @media(min-width:720px){
   .demo{display:block;height:520px;max-width:580px;margin-inline:auto;width:100%}
   .phone{position:absolute;left:0;top:0;width:310px;height:460px}
