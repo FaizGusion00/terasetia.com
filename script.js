@@ -193,7 +193,7 @@ if (bento && bentoMore) {
 let en = null; // English dictionary lives in lang-en.js and is fetched only when English is requested
 const loadEnglish = () => en ? Promise.resolve(en) : new Promise((resolve) => {
   const el = document.createElement('script');
-  el.src = 'lang-en.js?v=6ee0df9b';
+  el.src = 'lang-en.js?v=f640d588';
   el.onload = () => { en = window.TERA_EN; warnMissingEnglish(); resolve(en); };
   el.onerror = () => resolve(null);
   document.head.appendChild(el);

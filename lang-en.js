@@ -1,5 +1,14 @@
 // English dictionary for the BM/EN toggle. Loaded on demand by script.js (BM is the default, so most visitors never fetch this).
 const englishText = {
+  'Produk': 'Product',
+  'Akaun': 'Account',
+  'Daftar akaun': 'Create account',
+  'Undang-undang': 'Legal',
+  'Privasi': 'Privacy',
+  'Terma': 'Terms',
+  'Kos mesej mengikut kategori dan': 'Message costs follow the categories and',
+  'kadar semasa Meta': 'current Meta rates',
+  ', melalui broadcast wallet. Kadar boleh berubah; semak sebelum mengaktifkan.': ', paid through the broadcast wallet. Rates can change; check before you go live.',
   'Terus ke kandungan': 'Skip to content',
   'Baru:': 'New:',
   'Bina automation dengan AI': 'Build automations with AI',
@@ -190,7 +199,7 @@ const englishText = {
 const sameInBothLanguages = new Set([
   'dash.terasetia.com', 'Dipercayai oleh',
   'Terasetia', 'Free Forever', 'Pro Subscription', 'FAQ', 'Pipeline', 'BM', 'EN', 'MY', 'RM0', 'RM199', '●', '→', '↑', '©', '·',
-  'Free Forever (sandbox)', 'Tera Digital Solution', 'AI + Human', 'FAQ', 'Lead', 'Booking', 'Order', 'Product', 'Account', 'Legal', 'Privacy', 'Terms',
+  'Free Forever (sandbox)', 'Tera Digital Solution', 'Tera Digital Solution · 202603143392', 'AI + Human', 'FAQ', 'Lead', 'Booking', 'Order', 'Product', 'Account', 'Legal', 'Privacy', 'Terms',
   'AI Flow Generator', 'AI Automation', 'Sequences', 'TeraChat', 'Pricing', 'Automation Flows', 'Automated Sequences', 'Sub-chatbots',
   'Unified Inbox', 'WhatsApp CRM', 'Sales Pipeline', 'Analytics', 'API & Webhooks', 'Team Access', 'AI Extract Fields', 'COD', 'CHIP', 'OMS',
   'TeraOrder', 'TeraAI', 'Targeted', 'Scheduled', 'New lead', 'Checkout', 'Timed steps', 'Flows', 'Keywords', 'Intent routing',
