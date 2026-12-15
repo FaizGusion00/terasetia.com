@@ -51,7 +51,6 @@ const navLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
 
 const updateMobileCta = () => mobileCta?.classList.toggle('visible', window.scrollY > 520 && quietZones.size === 0);
 
-// Scroll work is batched into one rAF and only touches classes / one CSS variable.
 let ticking = false;
 const onScroll = () => {
   if (ticking) return;
@@ -69,7 +68,6 @@ const onScroll = () => {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// Stagger: containers with data-stagger delay their .reveal children in sequence.
 document.querySelectorAll('[data-stagger]').forEach((group) => {
   [...group.children].filter((el) => el.classList.contains('reveal')).forEach((el, i) => {
     el.style.setProperty('--d', `${(i % 4) * 90}ms`);
@@ -115,7 +113,6 @@ if ('IntersectionObserver' in window) {
     if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
     else { pending.add(el); revealObserver.observe(el); }
   });
-  // Safety net: after scrolling settles (fast jumps, anchor links, background tabs) reveal anything already passed.
   let settle;
   window.addEventListener('scroll', () => {
     clearTimeout(settle);
@@ -125,7 +122,6 @@ if ('IntersectionObserver' in window) {
   }, { passive: true });
 }
 
-// Subtle pointer tilt on the hero product frame (fine pointers only).
 const tilt = document.querySelector('.tilt');
 if (tilt && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const stage = tilt.parentElement;
@@ -170,7 +166,6 @@ document.querySelectorAll('[data-cta]').forEach((cta) => {
   cta.addEventListener('click', () => {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'cta_click', cta_location: cta.dataset.cta });
-    // Cookie-less analytics (Plausible / Umami) pick the same event up once their script is added to <head>.
     if (typeof window.plausible === 'function') window.plausible('cta_click', { props: { cta_location: cta.dataset.cta } });
     if (window.umami && typeof window.umami.track === 'function') window.umami.track('cta_click', { cta_location: cta.dataset.cta });
   });
@@ -340,7 +335,6 @@ const englishText = {
   'Hak Cipta Terpelihara.': 'All rights reserved.'
 };
 
-// Text that is identical in both languages (names, numbers, product terms). Everything else needs an englishText entry.
 const sameInBothLanguages = new Set([
   'dash.terasetia.com', 'Dipercayai oleh',
   'Terasetia', 'Free Forever', 'Pro Subscription', 'FAQ', 'Pipeline', 'BM', 'EN', 'MY', 'RM0', 'RM199', '●', '→', '↑', '©', '·',

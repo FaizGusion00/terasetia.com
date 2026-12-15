@@ -73,13 +73,13 @@ h1 em,h2 em{font-style:normal;background:linear-gradient(100deg,#08745a 10%,#10b
 .announcement a{display:inline-flex;align-items:center;gap:6px;color:var(--g300);font-weight:700}
 .announcement a:hover{color:#fff}
 .pulse{width:7px;height:7px;border-radius:50%;background:var(--g400);animation:pulse 2.4s ease-out infinite}
-.site-header{position:sticky;top:0;z-index:100;height:0;contain:layout style}
-.nav-wrap{position:absolute;left:50%;top:12px;width:var(--container);transform:translateX(-50%);height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;border-radius:18px;transition:top .3s var(--ease),height .3s var(--ease),width .3s var(--ease)}
+.site-header{position:sticky;top:0;z-index:100;height:0}
+.nav-wrap{position:absolute;left:0;right:0;margin-inline:auto;top:12px;width:var(--container);height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;border-radius:18px;transition:top .3s var(--ease),height .3s var(--ease),width .3s var(--ease)}
 .nav-wrap::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.8);box-shadow:0 1px 0 rgba(3,40,31,.04),0 8px 24px -12px rgba(3,40,31,.12);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);transition:background .3s,box-shadow .3s,border-color .3s;z-index:-1}
 .site-header.scrolled .nav-wrap{top:8px;height:54px;width:min(100% - 24px,1080px)}
 .site-header.scrolled .nav-wrap::before{background:rgba(255,255,255,.92);border-color:var(--line);box-shadow:0 10px 30px -12px rgba(3,40,31,.22)}
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g500),var(--g700));transform:scaleX(var(--p,0));transform-origin:0 50%;z-index:200;pointer-events:none}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.125rem;letter-spacing:-.03em;color:var(--ink)}
+.brand{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.125rem;letter-spacing:-.03em;color:var(--ink)}
 .brand-logo{width:34px;height:34px;border-radius:10px}
 .menu-button{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;z-index:2}
 .menu-button span{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s var(--ease),opacity .2s}
