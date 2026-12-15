@@ -175,7 +175,7 @@ if ('IntersectionObserver' in window) {
   // Animated number counters (final value stays in the markup for no-JS / reduced motion)
   const counters = $$('[data-count]');
   if (!reduceMotion) {
-    counters.forEach((el) => { el.style.minWidth = `${el.textContent.length}ch`; el.dataset.final = el.textContent; el.textContent = '0'; });
+    counters.forEach((el) => { el.dataset.final = el.textContent; el.textContent = '0'; });
     const co = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
