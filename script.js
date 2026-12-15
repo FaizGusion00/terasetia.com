@@ -63,7 +63,7 @@ if ('IntersectionObserver' in window) {
     updateMobileCta();
   }, { threshold: 0.22 });
 
-  document.querySelectorAll('.product-media, .automation-ui-card, .owner-image, .wide-screenshot').forEach((visual) => visualObserver.observe(visual));
+  document.querySelectorAll('.product-media, .owner-image, .wide-screenshot').forEach((visual) => visualObserver.observe(visual));
 
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
