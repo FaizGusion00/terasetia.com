@@ -132,8 +132,6 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   .risk .ic{margin-top:.2em}
   .risk.center{justify-items:start;max-width:330px;margin-inline:auto}
   .tc-shot img{aspect-ratio:4/3;object-fit:cover;object-position:74% 50%}
-  .story-sticky{align-items:flex-start}
-  .story-grid{padding-top:86px}
 }
 @media(min-width:1000px){
   .hero-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:40px;align-items:center}
@@ -307,6 +305,12 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   .ord-big{padding:22px;gap:16px}.ord-big b{font-size:1.15rem}.ord-big small{font-size:.9rem}.seq{gap:12px}.seq-i{font-size:1rem}
 }
 
+@media(max-width:899px){
+  .story-sticky{align-items:flex-start}
+  .story-grid{padding-top:86px}
+  .steps{min-height:118px;align-content:start}
+}
+
 /* ---------- features bento ---------- */
 .features{background:var(--paper)}
 .bento{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:clamp(36px,5vw,64px)}
@@ -399,7 +403,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .price small{font-size:.9rem;color:var(--dmuted);font-weight:600}
 .plan-note{margin-top:8px;font-size:.84rem;font-weight:700;color:var(--em3)}
 .plan.pro .plan-note{color:var(--lime)}
-.cmp .btn{margin-top:20px}
+.cmp .btn{margin-top:20px;white-space:normal;line-height:1.2;text-align:center;padding-block:8px}
 .cmp .yes{color:var(--lime);stroke-width:3}
 .cmp .no{color:#6f8a7e}
 .wa-line{margin-top:28px;text-align:center}
