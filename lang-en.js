@@ -16,6 +16,7 @@ const englishText = {
   'Tiada kad diperlukan': 'No card required',
   'Dibina atas WhatsApp Business API': 'Built on the WhatsApp Business API',
   'Setup tanpa coding': 'No-code setup',
+  'Kawal semua dari telefon': 'Run it all from your phone',
   'Contoh paparan': 'Example',
   'Hai, ada baju kurung size M?': 'Hi, do you have the baju kurung in size M?',
   'Ada! Baju Kurung Sutera size M, RM129. Nak saya sediakan order sekarang?': 'Yes! Silk Baju Kurung size M, RM129. Shall I prepare your order now?',

@@ -130,6 +130,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .cta-row.center{justify-content:center}
 .risk{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-size:.86rem;font-weight:600;color:var(--dmuted)}
 .risk.center{justify-content:center}
+.hero-app{margin-top:18px}
 .risk li{display:inline-flex;align-items:center;gap:7px}
 .risk .ic{color:var(--em2);width:1.05em;height:1.05em}
 .scroll-hint{display:none}
