@@ -171,12 +171,21 @@ const englishText = {
   'Webhooks & akses API': 'Webhooks & API access',
   'App TeraChat (Android)': 'TeraChat app (Android)',
   'Kos yang telus': 'Transparent costs',
+  'Pembantu AI untuk owner. Tanya sahaja, ia siapkan kerja.': 'An AI assistant for owners. Just ask, and it gets the work done.',
+  'Tanya tentang customer, chat dan broadcast dalam bahasa biasa. Tera Bot AI boleh sediakan template, kemas kini contact dan susun follow-up—dan minta kelulusan anda sebelum apa-apa dihantar.': 'Ask about customers, chats and broadcasts in plain language. Tera Bot AI can prepare templates, update contacts and set up follow-ups—and asks for your approval before anything is sent.',
+  'Laporan harian': 'Daily report',
+  'Customer menunggu': 'Customers waiting',
+  'Isu broadcast': 'Broadcast issues',
+  'Kesihatan bot': 'Bot health',
+  'Autopilot memantau semua ini untuk anda. Untuk owner dan admin, di web dan dalam app TeraChat.': 'Autopilot watches all of this for you. For owners and admins, on the web and in the TeraChat app.',
+  'Siapa belum dibalas hari ini?': 'Who has not had a reply today?',
+  '3 customer menunggu lebih 2 jam. Saya boleh hantar template follow-up kepada mereka.': '3 customers have waited more than 2 hours. I can send them a follow-up template.',
+  'Hantar template follow-up': 'Send follow-up template',
+  '3 customer · menunggu kelulusan anda': '3 customers · waiting for your approval',
+  'Luluskan': 'Approve',
+  'Tolak': 'Reject',
   'Langganan': 'Subscription',
   'Free Forever RM0, atau Pro RM199 sebulan untuk WhatsApp live, AI dan automation.': 'Free Forever is RM0, or Pro is RM199 a month for live WhatsApp, AI and automation.',
-  'Mesej WhatsApp': 'WhatsApp messages',
-  'Kos mesej mengikut kategori dan': 'Message costs follow the categories and',
-  'kadar semasa Meta': 'current Meta rates',
-  ', melalui broadcast wallet. Kadar boleh berubah; semak sebelum mengaktifkan.': ', paid through the broadcast wallet. Rates can change; check before you go live.',
   'AI & add-on': 'AI & add-ons',
   'Token AI dan add-on seperti akaun WhatsApp tambahan (RM97) dikenakan berasingan.': 'AI tokens and add-ons such as an extra WhatsApp account (RM97) are charged separately.',
   'Dikendalikan oleh': 'Operated by',
@@ -226,10 +235,11 @@ const englishText = {
 };
 
 const sameInBothLanguages = new Set([
-  '01', '02', '03', '1', '1 WhatsApp Business account', '1 chatbot profile', '1 user seat', '100 contact conversations', '2', '202603143392 (NS0323558-M)', '26-1 JALAN BIDARA 9/2 SAUJANA UTAMA 3, 47000 SUNGAI BULOH, SELANGOR ·', '3', '3 chatbot profiles', '4', '5 user seats', 'AI + Human', 'AI Automation', 'AI Chatbot', 'AI Extract Fields', 'AI Flow Generator', 'AI handover', 'API & Webhooks', 'Account', 'Aisyah', 'Analytics', 'Auto-detect AI', 'Automated Sequences', 'Automation Flows', 'BM', 'Baju Kurung M × 1 · RM129 · COD', 'Booking', 'CHIP', 'COD', 'CRM tags', 'Campaigns', 'Checkout', 'Controlled handover', 'Dipercayai oleh', 'EN', 'Ecommerce', 'FAQ', 'Flows', 'Free', 'Free Forever', 'Free Forever (sandbox)', 'Hafiz', 'Handled by AI', 'Inbox', 'Intent routing', 'Intervene', 'Kedai Aisyah', 'Keywords', 'Lead', 'Legal', 'Light & dark mode', 'Link', 'MY', 'Mei Ling', 'New lead', 'OMS', 'Official broadcast', 'Online payment', 'Order', 'Pipeline', 'Pricing', 'Privacy', 'Pro', 'Pro Subscription', 'Product', 'Qualified', 'RM0', 'RM199', 'Sales Pipeline', 'Scheduled', 'Sequences', 'Setup', 'Specialist bot', 'Sub-chatbots', 'TERA DIGITAL SOLUTION', 'Targeted', 'Team', 'Team Access', 'Tera Digital Solution', 'Tera Digital Solution (202603143392)', 'Tera Digital Solution · 202603143392', 'Tera Digital Solution.', 'TeraAI', 'TeraChat', 'TeraChat Android', 'TeraOrder', 'Terasetia', 'Terms', 'Timed steps', 'Unified Inbox', 'Unlimited contact conversations', 'WhatsApp', 'WhatsApp +601115657027', 'WhatsApp Business Platform', 'WhatsApp CRM', 'Won', 'dash.terasetia.com', 'lead, booking, order', 'support@teradigitalsolution.com', '©', '·', '↑', '→', '●'
+  'Tera Bot AI', '01', '02', '03', '1', '1 WhatsApp Business account', '1 chatbot profile', '1 user seat', '100 contact conversations', '2', '202603143392 (NS0323558-M)', '26-1 JALAN BIDARA 9/2 SAUJANA UTAMA 3, 47000 SUNGAI BULOH, SELANGOR ·', '3', '3 chatbot profiles', '4', '5 user seats', 'AI + Human', 'AI Automation', 'AI Chatbot', 'AI Extract Fields', 'AI Flow Generator', 'AI handover', 'API & Webhooks', 'Account', 'Aisyah', 'Analytics', 'Auto-detect AI', 'Automated Sequences', 'Automation Flows', 'BM', 'Baju Kurung M × 1 · RM129 · COD', 'Booking', 'CHIP', 'COD', 'CRM tags', 'Campaigns', 'Checkout', 'Controlled handover', 'Dipercayai oleh', 'EN', 'Ecommerce', 'FAQ', 'Flows', 'Free', 'Free Forever', 'Free Forever (sandbox)', 'Hafiz', 'Handled by AI', 'Inbox', 'Intent routing', 'Intervene', 'Kedai Aisyah', 'Keywords', 'Lead', 'Legal', 'Light & dark mode', 'Link', 'MY', 'Mei Ling', 'New lead', 'OMS', 'Official broadcast', 'Online payment', 'Order', 'Pipeline', 'Pricing', 'Privacy', 'Pro', 'Pro Subscription', 'Product', 'Qualified', 'RM0', 'RM199', 'Sales Pipeline', 'Scheduled', 'Sequences', 'Setup', 'Specialist bot', 'Sub-chatbots', 'TERA DIGITAL SOLUTION', 'Targeted', 'Team', 'Team Access', 'Tera Digital Solution', 'Tera Digital Solution (202603143392)', 'Tera Digital Solution · 202603143392', 'Tera Digital Solution.', 'TeraAI', 'TeraChat', 'TeraChat Android', 'TeraOrder', 'Terasetia', 'Terms', 'Timed steps', 'Unified Inbox', 'Unlimited contact conversations', 'WhatsApp', 'WhatsApp +601115657027', 'WhatsApp Business Platform', 'WhatsApp CRM', 'Won', 'dash.terasetia.com', 'lead, booking, order', 'support@teradigitalsolution.com', '©', '·', '↑', '→', '●'
 ]);
 
 const englishAttributes = {
+  'Contoh perbualan dengan Tera Bot AI: owner bertanya siapa belum dibalas, Tera Bot AI mencadangkan follow-up dan menunggu kelulusan': 'Example chat with Tera Bot AI: the owner asks who has not had a reply, Tera Bot AI suggests a follow-up and waits for approval',
   'Terasetia halaman utama': 'Terasetia home',
   'Buka menu': 'Open menu',
   'Navigasi utama': 'Main navigation',
