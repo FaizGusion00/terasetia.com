@@ -143,7 +143,6 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
   .risk li{align-items:flex-start}
   .risk .ic{margin-top:.2em}
   .final .risk.center{display:flex;justify-content:center;gap:8px 18px}
-  .tc-shot img{aspect-ratio:4/3;object-fit:cover;object-position:74% 50%}
 }
 @media(min-width:1000px){
   .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:36px;align-items:center}
@@ -263,7 +262,7 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}
 .vign figcaption i{width:8px;height:8px;border-radius:50%;background:#ff8a70;animation:blink 2s ease-in-out infinite}
 @media(min-width:900px){.vign{justify-self:end;padding:26px}.vign li{padding:14px 16px}}
 .photo{border-radius:28px;overflow:hidden;background:#dbe9e2;box-shadow:0 40px 80px -36px rgba(6,60,44,.5)}
-.photo img,.tc-shot img{width:100%;transform:translate3d(0,var(--py,0px),0) scale(1.1)}
+.photo img{width:100%;transform:translate3d(0,var(--py,0px),0) scale(1.1)}
 @media(min-width:720px){.problem-grid{grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}}
 @media(min-width:900px){.problem-grid{gap:70px}.photo{width:100%;max-width:440px;justify-self:end;aspect-ratio:4/5}.photo picture{display:block;height:100%}.photo img{height:100%;object-fit:cover}}
 @media(min-width:720px) and (max-width:999px){.hero .risk{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 28px}}
@@ -483,13 +482,58 @@ html.js .bento:not(.open) .card:nth-child(n+4){display:none}
 }
 
 /* ---------- TeraChat ---------- */
-.tc-grid{display:grid;gap:40px;align-items:center}
-.tc-copy .btn{margin-top:30px}
-.tc-copy .sub{margin-top:18px}
-.tc-copy .chips{margin-top:24px}
-.tc-shot{border-radius:28px;overflow:hidden;background:#d7efe3;border:1px solid rgba(255,255,255,.8);box-shadow:0 50px 90px -40px rgba(6,90,64,.55)}
-@media(min-width:760px){.tc-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px}}
-@media(min-width:1000px){.tc-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}}
+.btn-line{background:#fff;color:var(--ink);border:1px solid #cfe3d9}
+.btn-line:hover{border-color:var(--ink)}
+.tcx-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.tcx-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:18px;font-size:.84rem;font-weight:700;color:var(--g700)}
+.tcx-meta span{display:inline-flex;align-items:center;gap:8px}
+.tcx-meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--em)}
+.tcx{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:clamp(52px,6vw,72px)}
+.tcx-stage{position:relative;order:-1;margin-bottom:8px}
+.tcx-img{aspect-ratio:1/1.05;overflow:hidden;border-radius:28px;background:#d7efe3;border:1px solid rgba(255,255,255,.9);box-shadow:0 50px 90px -44px rgba(6,90,64,.62)}
+.tcx-img picture{display:block;height:100%}
+.tcx-img img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:81% 50%;transition:transform 1.2s var(--ease)}
+.tcx-stage:hover .tcx-img img{transform:scale(1.03)}
+.tcx-note{position:absolute;left:50%;top:-26px;translate:-50% 0;display:flex;align-items:center;gap:12px;width:min(92%,330px);padding:12px 14px;border-radius:20px;color:#fff;background:rgba(5,22,16,.95);border:1px solid rgba(255,255,255,.12);box-shadow:0 26px 50px -22px rgba(3,30,22,.75)}
+.tcx-note>div{min-width:0;flex:1}
+.tcx-app{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--em2),var(--em));color:#03140e}
+.tcx-app .ic{width:20px;height:20px}
+.tcx-note-h{display:flex;align-items:center;gap:8px;font-size:.74rem}
+.tcx-note-h b{font-weight:800;letter-spacing:.01em}
+.tcx-note-h em{font-style:normal;color:var(--dmuted)}
+.tcx-note-h i{margin-left:auto;font-style:normal;font-size:.58rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dmuted);border:1px solid rgba(255,255,255,.16);padding:2px 7px;border-radius:999px}
+.tcx-note p{margin-top:3px;font-size:.84rem;line-height:1.3;color:#d5e9df}
+.tcx-note p strong{color:#fff;margin-right:6px}
+.tcx-stage.in .tcx-note{animation:tnote .9s var(--ease) .35s backwards}
+@keyframes tnote{from{opacity:0;transform:translateY(-16px) scale(.94)}}
+.tcx-list{display:contents}
+.tcx-list li{display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 40px -30px rgba(6,90,64,.5)}
+.tcx-list strong{display:block;font-size:1.02rem;line-height:1.25;letter-spacing:-.01em}
+.tcx-list p{margin-top:4px;font-size:.9rem;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.tcx-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--ink);color:var(--em2)}
+.tcx-ic .ic{width:21px;height:21px}
+.tcx-also{justify-content:center;background:rgba(255,255,255,.72)}
+.tcx-also ul{justify-content:center}
+@media(min-width:720px){
+  .tcx{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .tcx-stage{grid-column:1/-1;justify-self:center;width:min(100%,700px);margin-bottom:14px}
+  .tcx-img{aspect-ratio:6/5;border-radius:36px}
+  .tcx-img img{object-position:97% 50%}
+  .tcx-note{left:-22px;top:-24px;translate:none;width:330px}
+  .tcx-list li{padding:20px}
+}
+@media(min-width:1100px){
+  .tcx{grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr) minmax(0,.8fr);gap:40px;align-items:center}
+  .tcx-stage{grid-column:auto;order:0;width:auto;justify-self:stretch;margin-bottom:0}
+  .tcx-img{aspect-ratio:1/1}
+  .tcx-img img{object-position:85% 50%}
+  .tcx-note{left:-40px}
+  .tcx-list{display:grid}
+  .tcx-list li{padding:22px 0;background:none;border:0;border-radius:0;box-shadow:none}
+  .tcx-list li+li{border-top:1px solid rgba(8,116,90,.16)}
+  .tcx-l li{flex-direction:row-reverse;text-align:right}
+  .tcx-list strong{font-size:1.08rem}
+}
 
 /* ---------- pricing ---------- */
 .pricing{overflow:clip;background:var(--d0)}
@@ -627,5 +671,5 @@ html.js .card.reveal,html.js .stat.reveal{transition:opacity .9s var(--ease),tra
   .btn-glow{background:linear-gradient(180deg,#4ee3ad,#10b981)}
   .timeline .t-n{background:var(--em);color:#03140e}
   .t-line i{transform:none}
-  .photo img,.tc-shot img{transform:none}
+  .photo img{transform:none}
 }

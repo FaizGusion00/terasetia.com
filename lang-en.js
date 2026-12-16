@@ -3,6 +3,7 @@ const englishText = {
   'Terus ke kandungan': 'Skip to content',
   'Cara berfungsi': 'How it works',
   'Fungsi': 'Features',
+  'App TeraChat': 'TeraChat app',
   'Harga': 'Pricing',
   'Log masuk': 'Log in',
   'Mula percuma': 'Start free',
@@ -125,10 +126,27 @@ const englishText = {
   'AI draf flow; anda boleh edit.': 'AI drafts the flow; you can edit it.',
   'Uji & aktifkan': 'Test & activate',
   'Uji flow anda, kemudian aktifkan.': 'Test your flow, then switch it on.',
-  'TeraChat untuk Android': 'TeraChat for Android',
-  'Laptop tutup, operasi WhatsApp tetap berjalan.': 'Close the laptop. WhatsApp operations keep running.',
-  'Layan WhatsApp rasmi, lihat tags dan ambil alih daripada AI terus dari Android.': 'Handle official WhatsApp conversations, view tags and take over from AI directly on Android.',
-  'Cuba Terasetia percuma': 'Try Terasetia free',
+  'App TeraChat untuk Android': 'TeraChat app for Android',
+  'Kawal seluruh bisnes WhatsApp anda dari telefon.': 'Run your whole WhatsApp business from your phone.',
+  'Inbox, notifikasi, AI handover, order dan broadcast—semuanya dalam TeraChat. Laptop boleh tutup; bisnes tetap berjalan.': 'Inbox, notifications, AI handover, orders and broadcasts: all in TeraChat. Close the laptop and the business keeps running.',
+  'Muat turun TeraChat': 'Download TeraChat',
+  'Untuk Android': 'For Android',
+  'Termasuk dalam pelan Pro': 'Included with the Pro plan',
+  'Kawal semua dari satu app': 'Everything in one app',
+  'Inbox untuk setiap nombor WhatsApp dan seluruh team, dengan filter Unread, Intervene, Mine dan tags.': 'One inbox for every WhatsApp number and the whole team, with Unread, Intervene, Mine and tag filters.',
+  'Notifikasi segera': 'Instant notifications',
+  'Tahu sebaik sahaja customer mesej, supaya chat panas tidak terlepas.': 'Know the moment a customer messages, so hot chats never slip.',
+  'Balas dari mana-mana': 'Reply from anywhere',
+  'Teks, template, gambar, dokumen dan voice note, terus dari telefon.': 'Text, templates, photos, documents and voice notes, straight from your phone.',
+  'sekarang': 'now',
+  'Contoh': 'Example',
+  'AI ambil alih bila sibuk': 'AI takes over when you\'re busy',
+  'Tekan Intervene untuk ambil alih daripada AI, dan Resolve untuk serahkan semula.': 'Tap Intervene to take over from the AI, and Resolve to hand the chat back.',
+  'Order & lead dalam poket': 'Orders and leads in your pocket',
+  'Pantau checkout daripada chatbot, buka TeraOrder dalam app dan urus contact serta tags CRM.': 'Track chatbot checkouts, open TeraOrder inside the app and manage CRM contacts and tags.',
+  'Untuk owner dan staff': 'For owners and staff',
+  'Assign chat kepada staff. Owner dan admin turut dapat TeraOrder dan Tera Bot AI.': 'Assign chats to staff. Owners and admins also get TeraOrder and Tera Bot AI.',
+  'Juga dalam app': 'Also in the app',
   'Harga yang mudah difahami': 'Straightforward pricing',
   'Mula percuma. Upgrade apabila bersedia untuk live.': 'Start free. Upgrade when you are ready to go live.',
   'Terokai sistem dahulu tanpa kad dan tanpa trial yang tamat.': 'Explore the platform first—no card and no expiring trial.',
@@ -152,6 +170,7 @@ const englishText = {
   'Penuh + pipeline': 'Full + pipeline',
   'Chatbot AI & sequence automatik': 'AI chatbot & automated sequences',
   'Webhooks & akses API': 'Webhooks & API access',
+  'App TeraChat (Android)': 'TeraChat app (Android)',
   'Kos yang telus': 'Transparent costs',
   'Langganan': 'Subscription',
   'Free Forever RM0, atau Pro RM199 sebulan untuk WhatsApp live, AI dan automation.': 'Free Forever is RM0, or Pro is RM199 a month for live WhatsApp, AI and automation.',
@@ -208,7 +227,7 @@ const englishText = {
 };
 
 const sameInBothLanguages = new Set([
-  '01', '02', '03', '1', '1 WhatsApp Business account', '1 chatbot profile', '1 user seat', '100 contact conversations', '2', '202603143392 (NS0323558-M)', '26-1 JALAN BIDARA 9/2 SAUJANA UTAMA 3, 47000 SUNGAI BULOH, SELANGOR ·', '3', '3 chatbot profiles', '4', '5 user seats', 'AI + Human', 'AI Automation', 'AI Chatbot', 'AI Extract Fields', 'AI Flow Generator', 'AI handover', 'API & Webhooks', 'Account', 'Aisyah', 'Analytics', 'Auto-detect AI', 'Automated Sequences', 'Automation Flows', 'BM', 'Baju Kurung M × 1 · RM129 · COD', 'Booking', 'CHIP', 'COD', 'CRM tags', 'Campaigns', 'Checkout', 'Controlled handover', 'Dipercayai oleh', 'EN', 'Ecommerce', 'FAQ', 'Flows', 'Free', 'Free Forever', 'Free Forever (sandbox)', 'Hafiz', 'Inbox', 'Intent routing', 'Intervene', 'Kedai Aisyah', 'Keywords', 'Lead', 'Legal', 'Light & dark mode', 'Link', 'MY', 'Mei Ling', 'New lead', 'OMS', 'Official broadcast', 'Online payment', 'Order', 'Pipeline', 'Pricing', 'Privacy', 'Pro', 'Pro Subscription', 'Product', 'Qualified', 'RM0', 'RM199', 'Sales Pipeline', 'Scheduled', 'Sequences', 'Setup', 'Specialist bot', 'Sub-chatbots', 'TERA DIGITAL SOLUTION', 'Targeted', 'Team', 'Team Access', 'Tera Digital Solution', 'Tera Digital Solution (202603143392)', 'Tera Digital Solution · 202603143392', 'Tera Digital Solution.', 'TeraAI', 'TeraChat', 'TeraChat Android', 'TeraOrder', 'Terasetia', 'Terms', 'Timed steps', 'Unified Inbox', 'Unlimited contact conversations', 'WhatsApp', 'WhatsApp +601115657027', 'WhatsApp Business Platform', 'WhatsApp CRM', 'Won', 'dash.terasetia.com', 'lead, booking, order', 'support@teradigitalsolution.com', '©', '·', '↑', '→', '●'
+  '01', '02', '03', '1', '1 WhatsApp Business account', '1 chatbot profile', '1 user seat', '100 contact conversations', '2', '202603143392 (NS0323558-M)', '26-1 JALAN BIDARA 9/2 SAUJANA UTAMA 3, 47000 SUNGAI BULOH, SELANGOR ·', '3', '3 chatbot profiles', '4', '5 user seats', 'AI + Human', 'AI Automation', 'AI Chatbot', 'AI Extract Fields', 'AI Flow Generator', 'AI handover', 'API & Webhooks', 'Account', 'Aisyah', 'Analytics', 'App lock', 'Auto-detect AI', 'Automated Sequences', 'Automation Flows', 'BM', 'BM & English', 'Baju Kurung M × 1 · RM129 · COD', 'Booking', 'Broadcast & reblast', 'CHIP', 'COD', 'CRM tags', 'Campaigns', 'Checkout', 'Controlled handover', 'Dipercayai oleh', 'EN', 'Ecommerce', 'FAQ', 'Flows', 'Free', 'Free Forever', 'Free Forever (sandbox)', 'Hafiz', 'Inbox', 'Intent routing', 'Intervene', 'Kedai Aisyah', 'Keywords', 'Lead', 'Legal', 'Light & dark mode', 'Link', 'MY', 'Mei Ling', 'New lead', 'OMS', 'Official broadcast', 'Online payment', 'Order', 'Pipeline', 'Pricing', 'Privacy', 'Pro', 'Pro Subscription', 'Product', 'Qualified', 'RM0', 'RM199', 'Sales Pipeline', 'Scheduled', 'Sequences', 'Setup', 'Specialist bot', 'Sub-chatbots', 'TERA DIGITAL SOLUTION', 'Targeted', 'Team', 'Team Access', 'Tera Bot AI', 'Tera Digital Solution', 'Tera Digital Solution (202603143392)', 'Tera Digital Solution · 202603143392', 'Tera Digital Solution.', 'TeraAI', 'TeraChat', 'TeraChat Android', 'TeraOrder', 'Terasetia', 'Terms', 'Timed steps', 'Unified Inbox', 'Unlimited contact conversations', 'WhatsApp', 'WhatsApp +601115657027', 'WhatsApp Business Platform', 'WhatsApp CRM', 'Won', 'dash.terasetia.com', 'lead, booking, order', 'support@teradigitalsolution.com', '©', '·', '↑', '→', '●'
 ]);
 
 const englishAttributes = {
@@ -229,7 +248,7 @@ const englishAttributes = {
   'Keutamaan jawapan chatbot sebenar dalam Terasetia': 'Real chatbot response priority inside Terasetia',
   'Paparan Sub-chatbots sebenar dalam Terasetia': 'Real Sub-chatbots screen inside Terasetia',
   'Jenis bisnes': 'Business types',
-  'TeraChat dalam light mode, dark mode dan paparan human intervention': 'TeraChat in light mode, dark mode and human intervention view',
+  'Paparan sebenar TeraChat: inbox dalam dark mode dan light mode, serta chat yang dikendalikan AI dengan butang Intervene': 'Real TeraChat screens: the inbox in dark and light mode, and an AI-handled chat with the Intervene button',
   'Tidak termasuk': 'Not included',
   'Termasuk': 'Included',
   'Tindakan mudah alih': 'Mobile action'

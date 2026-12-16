@@ -72,7 +72,7 @@ const storyDots = $$('.dots i', story || document);
 const storyRail = $('.steps', story || document);
 let storyIdx = -1;
 const fills = $$('[data-fill]').map((el) => ({ el, node: el.firstChild, words: [], last: -1 }));
-const parallax = reduceMotion ? [] : $$('.photo img, .tc-shot img').map((img) => ({ img, box: img.closest('.photo, .tc-shot') }));
+const parallax = reduceMotion ? [] : $$('.photo img').map((img) => ({ img, box: img.closest('.photo') }));
 
 const buildFill = () => {
   if (reduceMotion) return;
@@ -391,7 +391,7 @@ let enPromise = null;
 let wantLang = 'ms';
 const loadEnglish = () => enPromise ||= new Promise((resolve) => {
   const el = document.createElement('script');
-  el.src = 'lang-en.js?v=60ecb5ec';
+  el.src = 'lang-en.js?v=7fa24aed';
   el.onload = () => { en = window.TERA_EN; warnMissingEnglish(); resolve(en); };
   el.onerror = () => { enPromise = null; el.remove(); resolve(null); };
   document.head.appendChild(el);
